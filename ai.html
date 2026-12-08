@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
-    <title>AgriSense AI — AI in Precision Agriculture</title>
+    <title>AgriSense AI â€” AI in Precision Agriculture</title>
 
     <!-- TensorFlow -->
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
@@ -92,12 +92,12 @@
 <body style="flex-direction:column;padding-bottom:40px;">
 
 <header class="ai-topbar" id="aiTopbar">
-    <a class="brand" href="index.html"><span>🌿</span><span>AgriSense AI</span></a>
+    <a class="brand" href="index.html"><span>ðŸŒ¿</span><span>AgriSense AI</span></a>
     <nav>
         <a href="index.html">Dashboard</a>
         <a href="scan.html">Scan</a>
         <a class="active" href="ai.html">AI Analysis</a>
-        <a href="rewards.html">Eco Rewards</a>
+        <a href="rewards.html">Eco Rewards</a> <a href="organic.html">Organic Hub</a>
         <a href="history.html">History</a>
         <a href="guide.html">Guide</a>
         <a href="about.html">About</a>
@@ -116,7 +116,7 @@ if(window.self!==window.top){
         if (u && u.name && nav) {
             const pill = document.createElement("span");
             pill.style.cssText = "display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#e6f4ea;border:1px solid rgba(23,106,63,0.28);color:#114d2d;font-size:12px;font-weight:800;";
-            pill.textContent = "👨‍🌾 " + u.name;
+            pill.textContent = "ðŸ‘¨â€ðŸŒ¾ " + u.name;
             nav.appendChild(pill);
         }
     } catch(_e){}
@@ -124,10 +124,10 @@ if(window.self!==window.top){
 </script>
 
 <div class="card">
-<span class="ai-float-accent" style="top:12px;left:16px;">🌱</span>
-<span class="ai-float-accent" style="top:14px;right:18px;animation-delay:1.2s;">🍅</span>
+<span class="ai-float-accent" style="top:12px;left:16px;">ðŸŒ±</span>
+<span class="ai-float-accent" style="top:14px;right:18px;animation-delay:1.2s;">ðŸ…</span>
 
-<h1>🌿 AgriSense AI</h1>
+<h1>ðŸŒ¿ AgriSense AI</h1>
 <p style="margin-top:-10px;color:#2e7d32;font-size:14px;font-weight:600;">AI in Precision Agriculture</p>
 
 <div id="weatherBox" style="padding:10px;border-radius:12px;background:#eef7ee;font-size:14px;">
@@ -136,8 +136,8 @@ Checking weather...
 
 <input type="file" id="imageUpload" accept="image/*"><br><br>
 
-<button onclick="startCamera()">📷 Scan Using Camera</button>
-<button onclick="runSampleDiseasedLeaf()" style="background:#176a3f;">🧪 Try Sample Diseased Leaf</button><br><br>
+<button onclick="startCamera()">ðŸ“· Scan Using Camera</button>
+<button onclick="runSampleDiseasedLeaf()" style="background:#176a3f;">ðŸ§ª Try Sample Diseased Leaf</button><br><br>
 <img id="preview">
 
 <div id="result">Upload a leaf image</div>
@@ -171,7 +171,7 @@ Accuracy: 0%
 <h3>Recent Scans</h3>
 <ul id="history"></ul>
 
-<button onclick="downloadReport()">⬇ Download Scan Report</button>
+<button onclick="downloadReport()">â¬‡ Download Scan Report</button>
 
 <div id="advisorBox" style="margin-top:15px;padding:12px;border-radius:12px;background:#fff8e1;">
 Daily Farm Advice loading...
@@ -180,7 +180,7 @@ Daily Farm Advice loading...
 <hr style="margin:22px 0;border:none;border-top:1px solid #e0e0e0;">
 
 <div style="text-align:left;">
-    <h3 style="margin-bottom:8px;color:#1b5e20;">💧 Smart NPK &amp; Irrigation Dosage Calculator</h3>
+    <h3 style="margin-bottom:8px;color:#1b5e20;">ðŸ’§ Smart NPK &amp; Irrigation Dosage Calculator</h3>
     <form id="npkCalculatorForm" style="display:flex;flex-direction:column;gap:8px;font-size:14px;">
         <label>Crop Type:
             <select id="calcCrop" style="width:100%;padding:6px;border-radius:8px;border:1px solid #ccc;">
@@ -211,7 +211,7 @@ Daily Farm Advice loading...
 </div>
 
 <div style="text-align:left;margin-top:18px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#f4fbf6,#e8f5e9);border:1px solid rgba(23,106,63,0.2);font-size:13px;">
-    <h3 style="margin:0 0 8px 0;color:#176a3f;">🌾 Field Health Score</h3>
+    <h3 style="margin:0 0 8px 0;color:#176a3f;">ðŸŒ¾ Field Health Score</h3>
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
         <svg width="86" height="86" viewBox="0 0 100 100" aria-label="Field Health Gauge">
             <circle cx="50" cy="50" r="40" fill="none" stroke="#d7eadc" stroke-width="10"></circle>
@@ -235,7 +235,7 @@ Daily Farm Advice loading...
         <label>Soil Moisture (%)
             <input id="fhMoisture" type="number" min="0" max="100" value="60" style="width:100%;padding:5px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;margin-top:2px;">
         </label>
-        <label>Temp (°C)
+        <label>Temp (Â°C)
             <input id="fhTemp" type="number" min="0" max="55" value="28" style="width:100%;padding:5px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;margin-top:2px;">
         </label>
         <label>Humidity (%)
@@ -244,7 +244,7 @@ Daily Farm Advice loading...
     </div>
     <label style="display:block;margin-top:8px;">Rainfall Status
         <select id="fhRain" style="width:100%;padding:5px;border-radius:8px;border:1px solid #ccc;margin-top:2px;">
-            <option value="light">Light / Optimal (0–10 mm)</option>
+            <option value="light">Light / Optimal (0â€“10 mm)</option>
             <option value="none">Dry Spell (0 mm)</option>
             <option value="heavy">Heavy Rain Alert (&gt;35 mm)</option>
         </select>
@@ -252,7 +252,7 @@ Daily Farm Advice loading...
 </div>
 
 <div style="text-align:left;margin-top:18px;padding:12px;border-radius:12px;background:#f1f8e9;font-size:13px;">
-    <h3 style="margin:0 0 8px 0;color:#1b5e20;">🌦️ Weather &amp; Pest Risk Advisory</h3>
+    <h3 style="margin:0 0 8px 0;color:#1b5e20;">ðŸŒ¦ï¸ Weather &amp; Pest Risk Advisory</h3>
     <div id="weatherAdvisoryContent" style="line-height:1.5;"></div>
     <button id="refreshWeatherAdvisory" type="button" style="margin-top:10px;">Simulate Next Forecast</button>
 </div>
@@ -489,7 +489,7 @@ function updateChart(predictions){
 }
 
 /* WEATHER */
-const FALLBACK_WEATHER = "28°C, Humid · 76% RH";
+const FALLBACK_WEATHER = "28Â°C, Humid Â· 76% RH";
 const weatherBoxEl = document.getElementById("weatherBox");
 if (weatherBoxEl) {
     weatherBoxEl.innerHTML = FALLBACK_WEATHER;
@@ -503,7 +503,7 @@ if (navigator.geolocation) {
                 if (!res.ok) throw new Error("Weather API error");
                 const data = await res.json();
                 if (data && data.current_weather && typeof data.current_weather.temperature === "number") {
-                    document.getElementById("weatherBox").innerHTML = `Temperature: ${data.current_weather.temperature}°C`;
+                    document.getElementById("weatherBox").innerHTML = `Temperature: ${data.current_weather.temperature}Â°C`;
                 } else {
                     document.getElementById("weatherBox").innerHTML = FALLBACK_WEATHER;
                 }
@@ -601,7 +601,7 @@ function updateFieldHealthScoreUI(){
 
     if (moist < idealMoist - 10) tips.push("Schedule drip irrigation to restore target soil moisture.");
     else if (moist > idealMoist + 15) tips.push("Pause watering and improve field drainage.");
-    if (hum > 80 || rain === "heavy") tips.push("High fungal risk — inspect lower leaves for blight spots.");
+    if (hum > 80 || rain === "heavy") tips.push("High fungal risk â€” inspect lower leaves for blight spots.");
     if (temp > 34) tips.push("Irrigate at dawn and apply organic mulch to reduce heat stress.");
     if (tips.length === 0) tips.push("Conditions are well balanced. Continue weekly AI leaf monitoring.");
 
@@ -640,3 +640,4 @@ document.addEventListener("DOMContentLoaded", updateFieldHealthScoreUI);
 
 </body>
 </html>
+

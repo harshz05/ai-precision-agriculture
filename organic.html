@@ -1,0 +1,288 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organic Hub — AgriSense AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pro.css" />
+  <style>
+    .org-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; }
+    .cmp { position: relative; height: 190px; border-radius: 14px; overflow: hidden; user-select: none; border: 1px solid var(--bd, #d6e8d3); margin: 12px 0; }
+    .cmp > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 40px; text-align: center; padding: 12px; }
+    .cmp small { font-size: 14px; margin-top: 6px; font-weight: 600; }
+    .chem { background: #e7c9b4; color: #4a2b17; }
+    .org { background: #d4f1c9; color: #16401a; clip-path: inset(0 50% 0 0); }
+    .cmp input[type="range"] { position: absolute; inset: auto 0 10px 0; width: 92%; margin: 0 4%; z-index: 3; cursor: pointer; }
+    .flip { height: 115px; perspective: 600px; cursor: pointer; }
+    .flip > div { position: relative; width: 100%; height: 100%; transition: 0.5s; transform-style: preserve-3d; }
+    .flip.f > div { transform: rotateY(180deg); }
+    .flip span { position: absolute; inset: 0; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; border-radius: 12px; font-size: 14px; font-weight: 600; }
+    .flip .a { background: #ffe0b2; color: #4e2a00; }
+    .flip .b { background: #c8e6c9; color: #103d14; transform: rotateY(180deg); }
+    .steps { display: flex; gap: 8px; margin: 16px 0; overflow-x: auto; }
+    .step { flex: 1; min-width: 90px; text-align: center; opacity: 0.25; transition: 0.5s; padding: 10px; border-radius: 12px; background: #f4faf2; }
+    .step.on { opacity: 1; background: #c8e6c9; transform: scale(1.04); }
+    .step i { display: block; font-size: 28px; font-style: normal; }
+    .qr { width: 84px; height: 84px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 5px; background: #fff; border: 1px solid #d6e8d3; border-radius: 8px; margin: 10px 0; }
+    .qr b { background: #1c2b1f; }
+    .qr b.w { background: #fff; }
+    .row-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px dashed #d6e8d3; }
+    .q-ctrl button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #2e7d32; background: #fff; color: #2e7d32; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body data-page="organic">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">🌱 AgriSense AI</div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="ai.html">AI Analysis</a>
+        <a href="scan.html">Scan</a>
+        <a href="organic.html" class="active">Organic Hub</a>
+        <a href="rewards.html">Eco Rewards</a>
+        <a href="guide.html">Guide</a>
+        <a href="history.html">History</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Signup</a>
+      </nav>
+    </header>
+
+    <main class="container" style="max-width: 960px; margin: 20px auto; padding: 0 16px;">
+      <section class="hero" style="background: linear-gradient(120deg, #2e7d32, #00acc1, #f9a825, #ef6c00, #2e7d32); color: #fff; border-radius: 18px; padding: 26px 20px; text-align: center; margin-bottom: 18px;">
+        <h1>🌿 Organic Farming Hub & Direct Market</h1>
+        <p>Soil-based AI crop recommendations, natural pest remedies, direct farm boxes, and QR batch traceability.</p>
+      </section>
+
+      <div class="card" style="background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
+        <h2>🌾 AI Crop Advisor (Soil & Season)</h2>
+        <label><strong>Soil Type</strong></label>
+        <select id="soil" style="width:100%; padding:10px; border-radius:8px; margin:6px 0 12px; border:1px solid #d6e8d3;">
+          <option>Loamy</option>
+          <option>Sandy</option>
+          <option>Clay</option>
+        </select>
+        <label><strong>Season</strong></label>
+        <select id="season" style="width:100%; padding:10px; border-radius:8px; margin:6px 0 12px; border:1px solid #d6e8d3;">
+          <option>Winter</option>
+          <option>Summer</option>
+          <option>Monsoon</option>
+        </select>
+        <button class="btn" onclick="advise()" style="background: linear-gradient(90deg, #43a047, #f9a825); color:#fff; border:0; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Suggest Organic Crops</button>
+        <div id="adv" style="margin-top: 12px;"></div>
+      </div>
+
+      <div class="card" style="background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
+        <h2>⚖️ Chemical vs. Organic Produce Comparison</h2>
+        <div class="cmp">
+          <div class="chem">🥬☠️<small>Pesticide residue & synthetic chemical sprays</small></div>
+          <div class="org" id="org">🥬✨<small>Clean, chemical-free & rich in soil nutrients</small></div>
+          <input type="range" min="0" max="100" value="50" id="sl" aria-label="Comparison slider" />
+        </div>
+
+        <h3 style="margin-top: 18px;">🐞 Organic Pest Remedy Cards <small style="font-weight:400; color:#5b6b5e;">(Tap a card to flip)</small></h3>
+        <div class="org-grid" id="pests"></div>
+
+        <h3 style="margin-top: 20px;">🧪 Soil Health Checker</h3>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <input id="ph" type="number" step="0.1" placeholder="Soil pH (e.g. 6.5)" style="padding:10px; border-radius:8px; border:1px solid #d6e8d3;" />
+          <input id="mo" type="number" placeholder="Soil Moisture % (e.g. 42)" style="padding:10px; border-radius:8px; border:1px solid #d6e8d3;" />
+        </div>
+        <button class="btn" onclick="soilCheck()" style="margin-top:10px; background: linear-gradient(90deg, #43a047, #f9a825); color:#fff; border:0; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Check Soil Health</button>
+        <div id="soilr" style="margin-top:10px; color:#2e7d32; font-weight:600;"></div>
+      </div>
+
+      <div class="card" style="background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
+        <h2>🧺 Direct-from-Farm Produce Box</h2>
+        <div class="org-grid" id="prods"></div>
+        <div style="margin-top: 16px; padding: 14px; background: #f4faf2; border-radius: 12px;">
+          <h3>Your Organic Box</h3>
+          <div id="box">Box is currently empty</div>
+          <div class="row-item"><strong>Estimated Total</strong><strong id="tot">₹0</strong></div>
+          <div style="margin: 8px 0;">Box Organic Health Score: <strong style="color:#2e7d32;" id="bs">–</strong></div>
+          <select id="sub" style="width:100%; padding:10px; border-radius:8px; margin:6px 0; border:1px solid #d6e8d3;">
+            <option>One-time farm box</option>
+            <option>Weekly organic subscription</option>
+            <option>Monthly organic subscription</option>
+          </select>
+          <input id="nm" placeholder="Customer Name" style="width:100%; padding:10px; border-radius:8px; margin:6px 0; border:1px solid #d6e8d3;" />
+          <input id="ad" placeholder="Phone / Delivery Address" style="width:100%; padding:10px; border-radius:8px; margin:6px 0; border:1px solid #d6e8d3;" />
+          <button class="btn" onclick="order()" style="margin-top:8px; background: linear-gradient(90deg, #43a047, #f9a825); color:#fff; border:0; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Place Direct Order (+25 Green Points)</button>
+          <div id="ok" style="margin-top:10px; color:#2e7d32; font-weight:600;"></div>
+        </div>
+      </div>
+
+      <div class="card" style="background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
+        <h2>🚚 Farm-to-Plate QR Traceability Journey</h2>
+        <select id="bt" style="width:100%; padding:10px; border-radius:8px; margin:6px 0 12px; border:1px solid #d6e8d3;">
+          <option>Batch A101 – Organic Lettuce (Block A)</option>
+          <option>Batch B202 – Heirloom Tomato (Block B)</option>
+          <option>Batch C303 – Fresh Strawberry (Polyhouse 1)</option>
+        </select>
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+          <div class="qr" id="qr"></div>
+          <div>
+            <strong>100% Chemical-Free Batch Verification</strong>
+            <p style="margin:4px 0; color:#5b6b5e; font-size:14px;">Scan or click Trace Batch to verify seed origin, precision drip irrigation, and harvest log.</p>
+          </div>
+        </div>
+        <div class="steps" id="steps"></div>
+        <button class="btn" onclick="play()" style="background: linear-gradient(90deg, #43a047, #f9a825); color:#fff; border:0; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">▶ Trace This Batch</button>
+        <div id="jt" style="margin-top:10px; color:#2e7d32; font-weight:600;"></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 24px;">
+        <div class="card" style="background:#fff; border-radius:14px; padding:16px; border:1px solid #d6e8d3;">
+          <h3>⚠️ Chemical-Heavy Farming</h3>
+          <p>Excessive synthetic fertilizers and pesticide sprays degrade soil microbes and leave harmful residues on produce.</p>
+        </div>
+        <div class="card" style="background:#fff; border-radius:14px; padding:16px; border:1px solid #d6e8d3;">
+          <h3>✅ AI-Guided Organic Farming</h3>
+          <p>Combines compost, neem bio-sprays, crop rotation, and precision irrigation to protect soil health and water tables.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="agrisense-store.js"></script>
+  <script src="chatbot.js"></script>
+  <script>
+    const crops = {
+      "Loamy|Winter": ["🥬 Lettuce", "🥬 Spinach", "🍅 Tomato"],
+      "Loamy|Summer": ["🍉 Watermelon", "🍆 Brinjal", "🌽 Sweet Corn"],
+      "Loamy|Monsoon": ["🌶️ Chilli", "🥒 Cucumber", "🍆 Brinjal"],
+      "Sandy|Winter": ["🥕 Carrot", "🥬 Lettuce", "🧅 Onion"],
+      "Sandy|Summer": ["🍉 Watermelon", "🥒 Cucumber", "🥭 Papaya"],
+      "Sandy|Monsoon": ["🥜 Groundnut", "🌽 Corn", "🥭 Papaya"],
+      "Clay|Winter": ["🌾 Wheat", "🥦 Cabbage", "🥬 Spinach"],
+      "Clay|Summer": ["🌾 Rice", "🍆 Brinjal", "🌶️ Chilli"],
+      "Clay|Monsoon": ["🌾 Rice", "🥒 Bottle Gourd", "🍓 Raised-Bed Strawberry"]
+    };
+    const pests = [
+      ["🐛 Aphids", "Spray cold-pressed Neem oil (5ml/L water)"],
+      ["🪱 Fruit Borer", "Install pheromone traps + Jeevamrit bio-enhancer"],
+      ["🍂 Leaf Spot", "Apply aerated compost tea + sour buttermilk spray"],
+      ["🐌 Snails & Slugs", "Create crushed eggshell & wood-ash barrier"]
+    ];
+    const prods = [
+      { n: "Lettuce", e: "🥬", p: 60, s: 5 },
+      { n: "Strawberry", e: "🍓", p: 220, s: 4 },
+      { n: "Papaya", e: "🥭", p: 50, s: 5 },
+      { n: "Tomato", e: "🍅", p: 40, s: 4 },
+      { n: "Spinach", e: "🥬", p: 30, s: 5 },
+      { n: "Carrot", e: "🥕", p: 45, s: 4 }
+    ];
+    const qty = {};
+
+    function boom() {
+      const icons = ["🌱", "🍓", "🥬", "🍅", "🍃", "🥕"];
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement("span");
+        s.textContent = icons[i % icons.length];
+        s.style.cssText = `position:fixed;top:-30px;left:${Math.random()*95}%;font-size:26px;z-index:9999;pointer-events:none;transition:transform 2.5s linear, top 2.5s linear;`;
+        document.body.appendChild(s);
+        requestAnimationFrame(() => { s.style.top = "105vh"; s.style.transform = "rotate(540deg)"; });
+        setTimeout(() => s.remove(), 2600);
+      }
+    }
+
+    function advise() {
+      const k = document.getElementById("soil").value + "|" + document.getElementById("season").value;
+      const list = crops[k] || [];
+      document.getElementById("adv").innerHTML =
+        "<h4>Recommended Organic Crops:</h4>" +
+        list.map(x => `<div class="row-item">${x}</div>`).join("") +
+        "<p style='margin-top:10px;color:#1c2b1f;'><strong>5-Step Guide:</strong> 1) Enrich soil with vermicompost 2) Sow certified organic seeds 3) Use precision drip irrigation 4) Apply neem bio-spray preventively 5) Harvest at peak ripeness.</p>";
+    }
+
+    document.getElementById("sl").oninput = function () {
+      document.getElementById("org").style.clipPath = `inset(0 ${100 - this.value}% 0 0)`;
+    };
+
+    document.getElementById("pests").innerHTML = pests
+      .map(p => `<div class="flip" onclick="this.classList.toggle('f')"><div><span class="a">${p[0]}</span><span class="b">${p[1]}</span></div></div>`)
+      .join("");
+
+    function soilCheck() {
+      const ph = parseFloat(document.getElementById("ph").value);
+      const mo = parseFloat(document.getElementById("mo").value);
+      const out = [];
+      if (isNaN(ph) || isNaN(mo) || ph < 0 || ph > 14 || mo < 0 || mo > 100) {
+        document.getElementById("soilr").textContent = "Please enter valid values (pH 0–14, Moisture 0–100%).";
+        return;
+      }
+      out.push(ph < 6 ? "Slightly acidic: add compost & wood ash." : ph > 7.5 ? "Alkaline: add vermicompost & leaf mulch." : "Optimal soil pH (6.0–7.5).");
+      out.push(mo < 30 ? "Low moisture: schedule drip irrigation + mulching." : mo > 70 ? "High moisture: pause watering & check drainage." : "Ideal soil moisture level.");
+      document.getElementById("soilr").textContent = out.join(" ");
+    }
+
+    function leaves(n) { return "🍃".repeat(n) + "·".repeat(5 - n); }
+
+    document.getElementById("prods").innerHTML = prods
+      .map((p, i) => `<div style="text-align:center;padding:12px;border:1px solid #d6e8d3;border-radius:12px;background:#f4faf2;">
+        <div style="font-size:38px;">${p.e}</div>
+        <strong>${p.n}</strong>
+        <div>₹${p.p}/kg</div>
+        <div style="margin:4px 0;">${leaves(p.s)}</div>
+        <button onclick="chg(${i},1)" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;">Add to Box</button>
+      </div>`)
+      .join("");
+
+    function chg(i, d) {
+      qty[i] = Math.max(0, (qty[i] || 0) + d);
+      draw();
+    }
+
+    function draw() {
+      let h = "", t = 0, sc = 0, n = 0;
+      prods.forEach((p, i) => {
+        const q = qty[i] || 0;
+        if (q) {
+          h += `<div class="row-item"><span>${p.e} ${p.n}</span><span class="q-ctrl"><button onclick="chg(${i},-1)">−</button> ${q} kg <button onclick="chg(${i},1)">+</button></span><span>₹${q * p.p}</span></div>`;
+          t += q * p.p; sc += p.s * q; n += q;
+        }
+      });
+      document.getElementById("box").innerHTML = h || "Box is currently empty";
+      document.getElementById("tot").textContent = "₹" + t;
+      document.getElementById("bs").textContent = n ? (sc / n).toFixed(1) + " / 5 🍃" : "–";
+    }
+
+    function order() {
+      if (!Object.keys(qty).some(k => qty[k] > 0)) {
+        document.getElementById("ok").textContent = "Please add produce to your box first.";
+        return;
+      }
+      if (!document.getElementById("nm").value.trim() || !document.getElementById("ad").value.trim()) {
+        document.getElementById("ok").textContent = "Please enter your name and delivery address.";
+        return;
+      }
+      boom();
+      if (window.AgriSenseStore && typeof window.AgriSenseStore.addPoints === "function") {
+        window.AgriSenseStore.addPoints(25, "Direct Organic Farm Box Order");
+      }
+      document.getElementById("ok").textContent = `✅ Thank you, ${document.getElementById("nm").value.trim()}! Your ${document.getElementById("sub").value} is confirmed (+25 Green Points awarded).`;
+    }
+
+    const st = [["🌱", "Seed Sown", "Day 1"], ["💧", "Drip Irrigation", "Daily AI"], ["🧺", "Organic Harvest", "Day 45"], ["🚚", "Farm Delivery", "Day 46"]];
+    document.getElementById("steps").innerHTML = st.map((s, i) => `<div class="step" id="s${i}"><i>${s[0]}</i><strong>${s[1]}</strong><div>${s[2]}</div></div>`).join("");
+    document.getElementById("qr").innerHTML = Array.from({ length: 49 }).map((_, i) => `<b class="${(i * 7 + i % 5) % 3 ? "" : "w"}"></b>`).join("");
+
+    function play() {
+      let i = 0;
+      document.getElementById("jt").textContent = "";
+      st.forEach((_, k) => document.getElementById("s" + k).classList.remove("on"));
+      const iv = setInterval(() => {
+        if (i < st.length) {
+          document.getElementById("s" + i).classList.add("on");
+          i++;
+        } else {
+          clearInterval(iv);
+          document.getElementById("jt").textContent = `Verified ${document.getElementById("bt").value} — Zero synthetic pesticides, 100% farm-to-plate traceable.`;
+        }
+      }, 650);
+    }
+  </script>
+</body>
+</html>
