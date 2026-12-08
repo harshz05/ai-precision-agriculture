@@ -168,16 +168,16 @@
             return "🧪 <strong>Smart NPK Guidelines:</strong><br>• <strong>Tomato:</strong> 110-70-80 kg/ha (split N into 2–3 doses).<br>• <strong>Wheat:</strong> 100-50-40 kg/ha.<br>• <strong>Rice:</strong> 120-60-40 kg/ha.<br>• Always test soil moisture first—open <a href='ai.html' style='color:#176a3f;font-weight:700;'>AI Analysis</a> or <a href='guide.html' style='color:#176a3f;font-weight:700;'>Guide</a> to calculate exact dosage.";
         }
         if (q.includes("irrigat") || q.includes("water") || q.includes("moisture") || q.includes("schedule")) {
-            return "💧 <strong>Irrigation Scheduling Tips:</strong><br>• Irrigate when root-zone moisture drops below 50%–55% (65% for Tomato/Potato).<br>• Early morning (5–8 AM) drip irrigation cuts evaporation losses by ~30%.<br>• Check your <a href='rewards.html' style='color:#176a3f;font-weight:700;'>Smart Farming Calendar</a> to mark cycles complete and earn Green Points!";
+            return "💧 <strong>Irrigation Scheduling Tips:</strong><br>• Irrigate when root-zone moisture drops below 50%–55% (65% for Tomato/Potato).<br>• Early morning (5–8 AM) drip irrigation cuts evaporation losses by ~30%.<br>• Check your <a href='rewards.html' style='color:#176a3f;font-weight:700;'>Smart Farming Calendar</a> <a class="nav-link" href="organic.html">Organic Hub</a> to mark cycles complete and earn Green Points!";
         }
         if (q.includes("point") || q.includes("badge") || q.includes("reward") || q.includes("score") || q.includes("eco")) {
             if (window.AgriSenseStore) {
                 const s = window.AgriSenseStore.getState();
                 const lvl = window.AgriSenseStore.getLevelInfo(s.greenPoints);
                 const perf = window.AgriSenseStore.computePerformanceScore(s);
-                return `🏆 <strong>Your Eco Rewards Status:</strong><br>• <strong>Green Points:</strong> ${s.greenPoints} pts (${lvl.name} Level)<br>• <strong>Performance Score:</strong> ${perf}/100<br>• <strong>Badges Unlocked:</strong> ${s.unlockedBadges.length}/5<br>• <strong>Est. Water Saved:</strong> ${s.estWaterSavedLiters} L<br>Visit <a href='rewards.html' style='color:#176a3f;font-weight:700;'>Eco Rewards Hub</a> to complete challenges!`;
+                return `🏆 <strong>Your Eco Rewards Status:</strong><br>• <strong>Green Points:</strong> ${s.greenPoints} pts (${lvl.name} Level)<br>• <strong>Performance Score:</strong> ${perf}/100<br>• <strong>Badges Unlocked:</strong> ${s.unlockedBadges.length}/5<br>• <strong>Est. Water Saved:</strong> ${s.estWaterSavedLiters} L<br>Visit <a href='rewards.html' style='color:#176a3f;font-weight:700;'>Eco Rewards Hub</a> <a class="nav-link" href="organic.html">Organic Hub</a> to complete challenges!`;
             }
-            return "🏆 Earn Green Points by completing weekly irrigation challenges, following AI recommendations, and marking Smart Calendar tasks on <a href='rewards.html' style='color:#176a3f;font-weight:700;'>Eco Rewards</a>!";
+            return "🏆 Earn Green Points by completing weekly irrigation challenges, following AI recommendations, and marking Smart Calendar tasks on <a href='rewards.html' style='color:#176a3f;font-weight:700;'>Eco Rewards</a> <a class="nav-link" href="organic.html">Organic Hub</a>!";
         }
         if (q.includes("weather") || q.includes("humidity") || q.includes("rain")) {
             return "🌦️ <strong>Weather & Pest Advisory:</strong><br>When humidity exceeds 75% at 26–30°C, fungal blight risk spikes. Avoid evening watering and inspect leaf undersides. View live Field Health & Weather on <a href='ai.html' style='color:#176a3f;font-weight:700;'>AI Analysis</a>.";

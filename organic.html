@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -21,14 +21,14 @@
     .flip .a { background: #ffe0b2; color: #4e2a00; }
     .flip .b { background: #c8e6c9; color: #103d14; transform: rotateY(180deg); }
     .steps { display: flex; gap: 8px; margin: 16px 0; overflow-x: auto; }
-    .step { flex: 1; min-width: 90px; text-align: center; opacity: 0.25; transition: 0.5s; padding: 10px; border-radius: 12px; background: #f4faf2; }
+    .step { flex: 1; min-width: 90px; text-align: center; opacity: 0.25; transition: 0.5s; padding: 10px; border-radius: 12px; background: var(--bg, #f4faf2); color: var(--tx, #1c2b1f); }
     .step.on { opacity: 1; background: #c8e6c9; transform: scale(1.04); }
     .step i { display: block; font-size: 28px; font-style: normal; }
-    .qr { width: 84px; height: 84px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 5px; background: #fff; border: 1px solid #d6e8d3; border-radius: 8px; margin: 10px 0; }
+    .qr { width: 84px; height: 84px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 5px; background: var(--card, #ffffff); color: var(--tx, #1c2b1f); border: 1px solid #d6e8d3; border-radius: 8px; margin: 10px 0; }
     .qr b { background: #1c2b1f; }
-    .qr b.w { background: #fff; }
+    .qr b.w { background: var(--card, #ffffff); color: var(--tx, #1c2b1f); }
     .row-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px dashed #d6e8d3; }
-    .q-ctrl button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #2e7d32; background: #fff; color: #2e7d32; font-weight: 700; cursor: pointer; }
+    .q-ctrl button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #2e7d32; background: var(--card, #ffffff); color: var(--tx, #1c2b1f); color: #2e7d32; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body data-page="organic">
@@ -56,7 +56,7 @@
         <p>Soil-based AI crop recommendations, natural pest remedies, direct farm boxes, and QR batch traceability.</p>
       </section>
 
-      <div class="card" style="background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
+      <div class="card" style="background: var(--card, #ffffff); color: var(--tx, #1c2b1f); border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
         <h2>🌾 AI Crop Advisor (Soil & Season)</h2>
         <label><strong>Soil Type</strong></label>
         <select id="soil" style="width:100%; padding:10px; border-radius:8px; margin:6px 0 12px; border:1px solid #d6e8d3;">
@@ -74,7 +74,7 @@
         <div id="adv" style="margin-top: 12px;"></div>
       </div>
 
-      <div class="card" style="background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
+      <div class="card" style="background: var(--card, #ffffff); color: var(--tx, #1c2b1f); border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
         <h2>⚖️ Chemical vs. Organic Produce Comparison</h2>
         <div class="cmp">
           <div class="chem">🥬☠️<small>Pesticide residue & synthetic chemical sprays</small></div>
@@ -94,10 +94,10 @@
         <div id="soilr" style="margin-top:10px; color:#2e7d32; font-weight:600;"></div>
       </div>
 
-      <div class="card" style="background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
+      <div class="card" style="background: var(--card, #ffffff); color: var(--tx, #1c2b1f); border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
         <h2>🧺 Direct-from-Farm Produce Box</h2>
         <div class="org-grid" id="prods"></div>
-        <div style="margin-top: 16px; padding: 14px; background: #f4faf2; border-radius: 12px;">
+        <div style="margin-top: 16px; padding: 14px; background: var(--bg, #f4faf2); color: var(--tx, #1c2b1f); border-radius: 12px;">
           <h3>Your Organic Box</h3>
           <div id="box">Box is currently empty</div>
           <div class="row-item"><strong>Estimated Total</strong><strong id="tot">₹0</strong></div>
@@ -114,7 +114,7 @@
         </div>
       </div>
 
-      <div class="card" style="background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
+      <div class="card" style="background: var(--card, #ffffff); color: var(--tx, #1c2b1f); border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #d6e8d3;">
         <h2>🚚 Farm-to-Plate QR Traceability Journey</h2>
         <select id="bt" style="width:100%; padding:10px; border-radius:8px; margin:6px 0 12px; border:1px solid #d6e8d3;">
           <option>Batch A101 – Organic Lettuce (Block A)</option>
@@ -134,11 +134,11 @@
       </div>
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 24px;">
-        <div class="card" style="background:#fff; border-radius:14px; padding:16px; border:1px solid #d6e8d3;">
+        <div class="card" style="background: var(--card, #ffffff); color: var(--tx, #1c2b1f); border-radius:14px; padding:16px; border:1px solid #d6e8d3;">
           <h3>⚠️ Chemical-Heavy Farming</h3>
           <p>Excessive synthetic fertilizers and pesticide sprays degrade soil microbes and leave harmful residues on produce.</p>
         </div>
-        <div class="card" style="background:#fff; border-radius:14px; padding:16px; border:1px solid #d6e8d3;">
+        <div class="card" style="background: var(--card, #ffffff); color: var(--tx, #1c2b1f); border-radius:14px; padding:16px; border:1px solid #d6e8d3;">
           <h3>✅ AI-Guided Organic Farming</h3>
           <p>Combines compost, neem bio-sprays, crop rotation, and precision irrigation to protect soil health and water tables.</p>
         </div>
@@ -221,7 +221,7 @@
     function leaves(n) { return "🍃".repeat(n) + "·".repeat(5 - n); }
 
     document.getElementById("prods").innerHTML = prods
-      .map((p, i) => `<div style="text-align:center;padding:12px;border:1px solid #d6e8d3;border-radius:12px;background:#f4faf2;">
+      .map((p, i) => `<div style="text-align:center;padding:12px;border:1px solid #d6e8d3;border-radius:12px;background: var(--bg, #f4faf2); color: var(--tx, #1c2b1f);">
         <div style="font-size:38px;">${p.e}</div>
         <strong>${p.n}</strong>
         <div>₹${p.p}/kg</div>
@@ -284,5 +284,5 @@
       }, 650);
     }
   </script>
-</body>
+<script src="pro.js"></script><script src="widgets.js"></script></body>
 </html>
