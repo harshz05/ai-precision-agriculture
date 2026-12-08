@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -32,6 +32,7 @@
                 <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
                 <a class="nav-link" data-nav="scan" href="scan.html">Scan</a>
                 <a class="nav-link" data-nav="ai" href="ai.html">AI Analysis</a>
+                <a class="nav-link" data-nav="rewards" href="rewards.html">Eco Rewards</a>
                 <a class="nav-link" data-nav="history" href="history.html">History</a>
                 <a class="nav-link" data-nav="guide" href="guide.html">Guide</a>
                 <a class="nav-link" data-nav="about" href="about.html">About</a>
@@ -68,6 +69,7 @@
                         <span>Start Live Scan</span>
                     </button>
                     <button class="btn-upload" id="uploadBtn" onclick="triggerUpload()">📁 Upload Leaf Photo</button>
+                    <button class="btn-upload" id="sampleLeafBtn" onclick="triggerSampleLeaf()" style="margin-top:8px;background:#e8f5e9;color:#176a3f;border:1px solid rgba(23,106,63,0.35);">🧪 Try Sample Diseased Leaf</button>
                 </div>
                 <input type="file" id="fileInput" accept="image/*" style="display:none;">
             </section>
@@ -177,6 +179,13 @@
     function triggerUpload(){
         if(!waitForAI()) return;
         getAI().openUpload();
+    }
+
+    function triggerSampleLeaf(){
+        if(!waitForAI()) return;
+        if(!window.AgriSenseStore) return;
+        const sampleDataUrl = window.AgriSenseStore.createSampleDiseasedLeafDataUrl();
+        getAI().receiveImage(sampleDataUrl);
     }
 
     async function triggerCamera(){
@@ -299,6 +308,8 @@
 
     <!-- Hidden AI Engine (DO NOT REMOVE) -->
     <iframe id="aiEngine" src="ai.html?v=20260225b" style="position:absolute; left:-9999px; width:1px; height:1px; border:0;"></iframe>
+    <script src="agrisense-store.js"></script>
     <script src="pro.js?v=20260225a"></script>
+    <script src="chatbot.js"></script>
 </body>
 </html>

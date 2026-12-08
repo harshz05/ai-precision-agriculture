@@ -44,10 +44,45 @@
         }
         button:hover{background:#1b5e20;}
         select{padding:6px;margin-top:8px;}
+        .ai-topbar{
+            width:min(1120px,96vw);
+            margin:16px auto 18px auto;
+            padding:12px 18px;
+            background:rgba(255,255,255,0.92);
+            border:1px solid rgba(23,106,63,0.18);
+            border-radius:16px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            flex-wrap:wrap;
+            gap:12px;
+            box-shadow:0 12px 28px rgba(12,48,28,0.08);
+        }
+        .ai-topbar .brand{font-weight:800;color:#176a3f;text-decoration:none;display:flex;gap:8px;align-items:center;}
+        .ai-topbar nav{display:flex;gap:8px;flex-wrap:wrap;}
+        .ai-topbar nav a{text-decoration:none;color:#53685c;font-weight:600;font-size:13px;padding:6px 11px;border-radius:999px;}
+        .ai-topbar nav a:hover,.ai-topbar nav a.active{background:rgba(23,106,63,0.1);color:#176a3f;}
     </style>
 </head>
 
-<body>
+<body style="flex-direction:column;padding-bottom:40px;">
+
+<header class="ai-topbar" id="aiTopbar">
+    <a class="brand" href="index.html"><span>🌿</span><span>AgriSense AI</span></a>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="scan.html">Scan</a>
+        <a class="active" href="ai.html">AI Analysis</a>
+        <a href="rewards.html">Eco Rewards</a>
+        <a href="history.html">History</a>
+        <a href="guide.html">Guide</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Signup</a>
+    </nav>
+</header>
+<script>if(window.self!==window.top){document.getElementById("aiTopbar").style.display="none";}</script>
 
 <div class="card">
 
@@ -60,7 +95,8 @@ Checking weather...
 
 <input type="file" id="imageUpload" accept="image/*"><br><br>
 
-<button onclick="startCamera()">📷 Scan Using Camera</button><br><br>
+<button onclick="startCamera()">📷 Scan Using Camera</button>
+<button onclick="runSampleDiseasedLeaf()" style="background:#176a3f;">🧪 Try Sample Diseased Leaf</button><br><br>
 <img id="preview">
 
 <div id="result">Upload a leaf image</div>
@@ -131,6 +167,47 @@ Daily Farm Advice loading...
         <button type="submit">Calculate Schedule</button>
     </form>
     <div id="npkResult" style="display:none;margin-top:10px;padding:10px;border-radius:10px;background:#eef7ee;font-size:13px;line-height:1.5;"></div>
+</div>
+
+<div style="text-align:left;margin-top:18px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#f4fbf6,#e8f5e9);border:1px solid rgba(23,106,63,0.2);font-size:13px;">
+    <h3 style="margin:0 0 8px 0;color:#176a3f;">🌾 Field Health Score</h3>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <svg width="86" height="86" viewBox="0 0 100 100" aria-label="Field Health Gauge">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#d7eadc" stroke-width="10"></circle>
+            <circle id="fieldHealthRing" cx="50" cy="50" r="40" fill="none" stroke="#176a3f" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="40" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 0.5s ease, stroke 0.3s ease;"></circle>
+            <text id="fieldHealthNumber" x="50" y="54" text-anchor="middle" font-size="20" font-weight="800" fill="#102015">84</text>
+        </svg>
+        <div style="flex:1;min-width:170px;">
+            <div style="font-weight:800;font-size:15px;color:#176a3f;" id="fieldHealthBadge">Healthy</div>
+            <div id="fieldHealthTip" style="margin-top:4px;color:#395244;line-height:1.45;">Maintain balanced moisture and weekly leaf inspection.</div>
+        </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+        <label>Crop Need
+            <select id="fhCrop" style="width:100%;padding:5px;border-radius:8px;border:1px solid #ccc;margin-top:2px;">
+                <option value="tomato">Tomato (65% RH/Moist)</option>
+                <option value="wheat">Wheat (55% Moist)</option>
+                <option value="rice">Rice (70% Moist)</option>
+                <option value="maize">Maize (60% Moist)</option>
+            </select>
+        </label>
+        <label>Soil Moisture (%)
+            <input id="fhMoisture" type="number" min="0" max="100" value="60" style="width:100%;padding:5px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;margin-top:2px;">
+        </label>
+        <label>Temp (°C)
+            <input id="fhTemp" type="number" min="0" max="55" value="28" style="width:100%;padding:5px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;margin-top:2px;">
+        </label>
+        <label>Humidity (%)
+            <input id="fhHumidity" type="number" min="0" max="100" value="72" style="width:100%;padding:5px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;margin-top:2px;">
+        </label>
+    </div>
+    <label style="display:block;margin-top:8px;">Rainfall Status
+        <select id="fhRain" style="width:100%;padding:5px;border-radius:8px;border:1px solid #ccc;margin-top:2px;">
+            <option value="light">Light / Optimal (0–10 mm)</option>
+            <option value="none">Dry Spell (0 mm)</option>
+            <option value="heavy">Heavy Rain Alert (&gt;35 mm)</option>
+        </select>
+    </label>
 </div>
 
 <div style="text-align:left;margin-top:18px;padding:12px;border-radius:12px;background:#f1f8e9;font-size:13px;">
@@ -368,7 +445,7 @@ function updateChart(predictions){
 }
 
 /* WEATHER */
-const FALLBACK_WEATHER = "28°C, Humid / 76% RH — High Blight Risk";
+const FALLBACK_WEATHER = "28°C, Humid · 76% RH";
 const weatherBoxEl = document.getElementById("weatherBox");
 if (weatherBoxEl) {
     weatherBoxEl.innerHTML = FALLBACK_WEATHER;
@@ -431,10 +508,91 @@ window.receiveImage = function(imageData){
         runPrediction(img);
     };
 };
+
+function runSampleDiseasedLeaf(){
+    if(!model){
+        alert("AI model is still loading. Please wait a moment and try again.");
+        return;
+    }
+    if(window.AgriSenseStore){
+        const sampleUrl = window.AgriSenseStore.createSampleDiseasedLeafDataUrl();
+        window.receiveImage(sampleUrl);
+    }
+}
+
+function updateFieldHealthScoreUI(){
+    const crop = document.getElementById("fhCrop")?.value || "tomato";
+    const moist = Number(document.getElementById("fhMoisture")?.value ?? 60);
+    const temp = Number(document.getElementById("fhTemp")?.value ?? 28);
+    const hum = Number(document.getElementById("fhHumidity")?.value ?? 72);
+    const rain = document.getElementById("fhRain")?.value || "light";
+
+    const idealMoistMap = { tomato: 65, wheat: 55, rice: 70, maize: 60 };
+    const idealMoist = idealMoistMap[crop] || 60;
+
+    let score = 100;
+    const moistDiff = Math.abs(moist - idealMoist);
+    score -= Math.min(35, moistDiff * 0.9);
+    if (temp < 16 || temp > 34) score -= Math.min(25, Math.abs(temp - 25) * 1.6);
+    if (hum > 82) score -= 14;
+    else if (hum < 35) score -= 12;
+    if (rain === "heavy") score -= 15;
+    else if (rain === "none" && moist < idealMoist - 10) score -= 12;
+
+    score = Math.max(0, Math.min(100, Math.round(score)));
+
+    let label = "Needs Attention";
+    let color = "#c62828";
+    let tips = [];
+    if (score >= 85) {
+        label = "Excellent";
+        color = "#176a3f";
+    } else if (score >= 70) {
+        label = "Healthy";
+        color = "#2e7d32";
+    } else if (score >= 50) {
+        label = "Moderate";
+        color = "#ef6c00";
+    }
+
+    if (moist < idealMoist - 10) tips.push("Schedule drip irrigation to restore target soil moisture.");
+    else if (moist > idealMoist + 15) tips.push("Pause watering and improve field drainage.");
+    if (hum > 80 || rain === "heavy") tips.push("High fungal risk — inspect lower leaves for blight spots.");
+    if (temp > 34) tips.push("Irrigate at dawn and apply organic mulch to reduce heat stress.");
+    if (tips.length === 0) tips.push("Conditions are well balanced. Continue weekly AI leaf monitoring.");
+
+    const ring = document.getElementById("fieldHealthRing");
+    const numEl = document.getElementById("fieldHealthNumber");
+    const badgeEl = document.getElementById("fieldHealthBadge");
+    const tipEl = document.getElementById("fieldHealthTip");
+    if (ring) {
+        const circumference = 251.2;
+        ring.style.strokeDashoffset = String(circumference - (score / 100) * circumference);
+        ring.style.stroke = color;
+    }
+    if (numEl) numEl.textContent = String(score);
+    if (badgeEl) { badgeEl.textContent = label; badgeEl.style.color = color; }
+    if (tipEl) tipEl.textContent = tips.join(" ");
+
+    if (window.AgriSenseStore) {
+        window.AgriSenseStore.updateFieldHealthScore(score);
+    }
+}
+
+["fhCrop","fhMoisture","fhTemp","fhHumidity","fhRain"].forEach((id)=>{
+    const el = document.getElementById(id);
+    if(el){
+        el.addEventListener("input", updateFieldHealthScoreUI);
+        el.addEventListener("change", updateFieldHealthScoreUI);
+    }
+});
+document.addEventListener("DOMContentLoaded", updateFieldHealthScoreUI);
     
 
 </script>
+<script src="agrisense-store.js"></script>
 <script src="widgets.js"></script>
+<script src="chatbot.js"></script>
 
 </body>
 </html>

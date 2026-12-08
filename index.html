@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -14,6 +14,7 @@
                 <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
                 <a class="nav-link" data-nav="scan" href="scan.html">Scan</a>
                 <a class="nav-link" data-nav="ai" href="ai.html">AI Analysis</a>
+                <a class="nav-link" data-nav="rewards" href="rewards.html">Eco Rewards</a>
                 <a class="nav-link" data-nav="history" href="history.html">History</a>
                 <a class="nav-link" data-nav="guide" href="guide.html">Guide</a>
                 <a class="nav-link" data-nav="about" href="about.html">About</a>
@@ -110,10 +111,36 @@
 
         <section class="quick-ribbon">
             <a href="scan.html">🔍 Instant Scan</a>
+            <a href="ai.html">🧪 AI Analysis</a>
+            <a href="rewards.html">🏆 Eco Rewards</a>
             <a href="guide.html">📘 Crop Guide</a>
             <a href="history.html">🧾 Scan History</a>
-            <a href="admin.html">🛡️ Admin Insights</a>
             <a href="contact.html">📞 Help Center</a>
+        </section>
+
+        <section class="card" id="ecoSummaryStrip" style="margin-top:16px;padding:16px 20px;background:linear-gradient(135deg,#f4fbf6,#e6f4ea);border:1px solid rgba(23,106,63,0.22);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+            <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;">
+                <div>
+                    <div class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;">Performance Score</div>
+                    <div style="font-size:22px;font-weight:800;color:#176a3f;" id="dashPerfScore">--/100</div>
+                </div>
+                <div>
+                    <div class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;">Green Points</div>
+                    <div style="font-size:22px;font-weight:800;color:#114d2d;" id="dashGreenPoints">-- pts</div>
+                </div>
+                <div>
+                    <div class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;">Farmer Level</div>
+                    <div style="font-size:20px;font-weight:800;color:#176a3f;" id="dashLevel">--</div>
+                </div>
+                <div>
+                    <div class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;">Field Health Score</div>
+                    <div style="font-size:22px;font-weight:800;color:#1b5e20;" id="dashFieldHealth">--/100</div>
+                </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a class="btn btn-primary" href="rewards.html" style="padding:9px 15px;border-radius:10px;background:#176a3f;color:#fff;font-weight:700;font-size:13px;">Open Eco Rewards →</a>
+                <a class="btn btn-secondary" href="ai.html" style="padding:9px 15px;border-radius:10px;background:#ffffff;color:#176a3f;border:1px solid rgba(23,106,63,0.28);font-weight:700;font-size:13px;">Check Field Health →</a>
+            </div>
         </section>
 
         <section class="offers-wrap card">
@@ -178,6 +205,24 @@
         <p class="footer-note">AgriSense AI — AI in Precision Agriculture | Developed by Vanshika Sharma & Harsh Gupta</p>
     </div>
 
+    <script src="agrisense-store.js"></script>
     <script src="pro.js?v=20260225a"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (!window.AgriSenseStore) return;
+            const s = window.AgriSenseStore.getState();
+            const perf = window.AgriSenseStore.computePerformanceScore(s);
+            const lvl = window.AgriSenseStore.getLevelInfo(s.greenPoints);
+            const pEl = document.getElementById("dashPerfScore");
+            const gEl = document.getElementById("dashGreenPoints");
+            const lEl = document.getElementById("dashLevel");
+            const fEl = document.getElementById("dashFieldHealth");
+            if (pEl) pEl.textContent = perf + "/100";
+            if (gEl) gEl.textContent = s.greenPoints + " pts";
+            if (lEl) lEl.textContent = lvl.name;
+            if (fEl) fEl.textContent = s.fieldHealthScore + "/100";
+        });
+    </script>
+    <script src="chatbot.js"></script>
 </body>
 </html>

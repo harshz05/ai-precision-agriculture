@@ -695,8 +695,16 @@
 // Fallback weather state when geolocation or weather API is unavailable
 document.addEventListener('DOMContentLoaded', function () {
     const tempEl = document.getElementById('temperature');
+    const condEl = document.getElementById('weatherCondition');
     if (tempEl && (!tempEl.textContent || tempEl.textContent.trim() === '--°C' || tempEl.textContent.trim() === '-°C')) {
-        tempEl.textContent = '28°C, Humid / 76% RH — High Blight Risk';
+        if (condEl) {
+            tempEl.textContent = '28°C';
+            if (!condEl.textContent || condEl.textContent.trim() === '--') {
+                condEl.textContent = 'Humid · 76% RH';
+            }
+        } else {
+            tempEl.textContent = '28°C, Humid · 76% RH';
+        }
     }
 });
 
