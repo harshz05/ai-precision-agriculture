@@ -1,14 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgriSense AI | Login</title>
     <link rel="stylesheet" href="pro.css?v=20260225v5">
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script>
-        window.KRISHI_GOOGLE_CLIENT_ID = "102669257774-i5rs0emubi5g1s21q6al88lobvasmbfd.apps.googleusercontent.com";
-    </script>
 </head>
 <body data-page="login" class="auth-page">
     <div class="app-shell app-shell-portal">
@@ -47,12 +43,12 @@
                     <button class="btn btn-primary" type="submit">Login</button>
                 </form>
                 <div style="display:grid; gap:8px; margin-top:12px;">
-                    <div class="google-signin"></div>
+                    <button type="button" class="btn btn-secondary" data-social-provider="google">🌿 Continue with Google</button>
                     <button type="button" class="btn btn-secondary" data-social-provider="microsoft">Continue with Microsoft</button>
                     <button type="button" class="btn btn-secondary" data-social-provider="facebook">Continue with Facebook</button>
                 </div>
                 <p class="muted" style="margin-top:10px;">No account? <a href="signup.html" style="color:#1f7a3f;font-weight:700;">Create one</a></p>
-                <p class="muted" style="margin-top:6px;">Demo admin: admin@krishi.ai / admin123</p>
+                <p class="muted" style="margin-top:6px;">Demo farmer: <strong>farmer@agrisense.ai</strong> / <strong>demo123</strong></p>
                 <p id="loginMsg" class="notice"></p>
             </section>
         </section>

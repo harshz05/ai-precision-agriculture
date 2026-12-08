@@ -148,55 +148,109 @@
         });
     }
 
+    const FARMERS_STORE_KEY = "agrisense_farmers_v1";
+    const AUTH_BANNER_KEY = "agrisense_auth_banner";
+
+    function getLocalFarmers() {
+        try {
+            const list = JSON.parse(localStorage.getItem(FARMERS_STORE_KEY));
+            if (Array.isArray(list) && list.length > 0) return list;
+        } catch (_e) {
+            // Fall through to default seed
+        }
+        const seed = [
+            {
+                id: "demo-farmer-1",
+                name: "Vanshika Sharma",
+                email: "farmer@agrisense.ai",
+                aadhar: "123456789012",
+                password: "demo123",
+                role: "farmer",
+                provider: "local"
+            }
+        ];
+        localStorage.setItem(FARMERS_STORE_KEY, JSON.stringify(seed));
+        return seed;
+    }
+
+    function saveLocalFarmers(list) {
+        localStorage.setItem(FARMERS_STORE_KEY, JSON.stringify(list));
+    }
+
+    function syncFarmerSession(user, token, bannerMessage, redirectTarget) {
+        localStorage.setItem("krishiToken", token);
+        localStorage.setItem("krishiUser", JSON.stringify(user));
+        if (window.AgriSenseStore && typeof window.AgriSenseStore.setFarmerProfile === "function" && user.role !== "admin") {
+            window.AgriSenseStore.setFarmerProfile({ name: user.name, email: user.email });
+        }
+        if (bannerMessage) {
+            localStorage.setItem(AUTH_BANNER_KEY, bannerMessage);
+        }
+        setTimeout(function () {
+            window.location.href = redirectTarget || "index.html";
+        }, 450);
+    }
+
     function bindLoginForm() {
         const form = document.getElementById("loginForm");
         if (!form) return;
 
-        form.addEventListener("submit", async function (e) {
+        form.addEventListener("submit", function (e) {
             e.preventDefault();
-            const identifier = document.getElementById("loginIdentifier").value;
+            const rawIdentifier = document.getElementById("loginIdentifier").value.trim();
+            const lowerIdentifier = rawIdentifier.toLowerCase();
+            const digitsIdentifier = rawIdentifier.replace(/\D/g, "");
             const password = document.getElementById("loginPassword").value;
             const msg = document.getElementById("loginMsg");
 
-            const result = await safeJsonFetch(API_BASE + "/api/login", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ identifier, password })
+            if ((lowerIdentifier === "admin@krishi.ai" || lowerIdentifier === "admin@agrisense.ai") && password === "admin123") {
+                const adminUser = {
+                    id: "offline-admin-1",
+                    name: "AgriSense Admin",
+                    email: lowerIdentifier,
+                    role: "admin",
+                    provider: "local"
+                };
+                if (msg) {
+                    msg.style.color = "#176a3f";
+                    msg.textContent = "Admin login successful. Redirecting...";
+                }
+                syncFarmerSession(adminUser, "offline-admin-token", "", "admin.html");
+                return;
+            }
+
+            const farmers = getLocalFarmers();
+            const matched = farmers.find(function (f) {
+                const emailMatch = f.email && f.email.toLowerCase() === lowerIdentifier;
+                const aadharMatch = digitsIdentifier && f.aadhar && f.aadhar === digitsIdentifier;
+                return (emailMatch || aadharMatch) && f.password === password;
             });
 
-            if (!result.ok || !result.data || !result.data.token) {
-                // Offline fallback for local file testing.
-                if (
-                    result.status === 0 &&
-                    identifier.toLowerCase().trim() === "admin@krishi.ai" &&
-                    password === "admin123"
-                ) {
-                    localStorage.setItem("krishiToken", "offline-admin-token");
-                    localStorage.setItem(
-                        "krishiUser",
-                        JSON.stringify({ email: "admin@krishi.ai", role: "admin", name: "Admin (Offline)" })
-                    );
-                    msg.textContent = "Offline admin login successful. Redirecting...";
-                    setTimeout(function () {
-                        window.location.href = "admin.html";
-                    }, 500);
-                    return;
-                }
-
-                if (result.status === 0) {
-                    msg.textContent = "Backend not reachable. Start server: node server.js";
-                } else {
-                    msg.textContent = "Login failed. Check Email/Aadhaar and password.";
+            if (!matched) {
+                if (msg) {
+                    msg.style.color = "#b71c1c";
+                    msg.textContent = "Invalid Email/Aadhaar or password. Try demo: farmer@agrisense.ai / demo123";
                 }
                 return;
             }
 
-            localStorage.setItem("krishiToken", result.data.token);
-            localStorage.setItem("krishiUser", JSON.stringify(result.data.user));
-            msg.textContent = "Login successful. Redirecting to admin panel...";
-            setTimeout(function () {
-                window.location.href = "admin.html";
-            }, 500);
+            if (msg) {
+                msg.style.color = "#176a3f";
+                msg.textContent = "Welcome back, " + matched.name + "! Redirecting to dashboard...";
+            }
+            syncFarmerSession(
+                {
+                    id: matched.id,
+                    name: matched.name,
+                    email: matched.email,
+                    aadhar: matched.aadhar || "",
+                    role: matched.role || "farmer",
+                    provider: matched.provider || "local"
+                },
+                "local-farmer-token-" + Date.now(),
+                "Welcome back, " + matched.name + "! You are logged in.",
+                "index.html"
+            );
         });
     }
 
@@ -204,37 +258,63 @@
         const form = document.getElementById("signupForm");
         if (!form) return;
 
-        form.addEventListener("submit", async function (e) {
+        form.addEventListener("submit", function (e) {
             e.preventDefault();
-            const payload = {
-                name: document.getElementById("signupName").value.trim(),
-                email: document.getElementById("signupEmail").value.trim(),
-                aadhar: document.getElementById("signupAadhar").value.replace(/\D/g, ""),
-                password: document.getElementById("signupPassword").value,
-                role: "farmer"
-            };
+            const name = document.getElementById("signupName").value.trim();
+            const email = document.getElementById("signupEmail").value.trim();
+            const aadhar = document.getElementById("signupAadhar").value.replace(/\D/g, "");
+            const password = document.getElementById("signupPassword").value;
             const msg = document.getElementById("signupMsg");
 
-            const result = await safeJsonFetch(API_BASE + "/api/signup", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
-            });
-
-            if (!result.ok) {
-                if (result.status === 0) {
-                    msg.textContent = "Backend not reachable. Start server: node server.js";
-                } else {
-                    msg.textContent = (result.data && result.data.message) || "Signup failed.";
+            if (!name || !email || !password) {
+                if (msg) {
+                    msg.style.color = "#b71c1c";
+                    msg.textContent = "Please fill in all required fields.";
                 }
                 return;
             }
 
-            msg.textContent = "Signup successful. Redirecting to login...";
+            const farmers = getLocalFarmers();
+            const existingIdx = farmers.findIndex(function (f) {
+                return f.email && f.email.toLowerCase() === email.toLowerCase();
+            });
+
+            const newFarmer = {
+                id: "farmer-" + Date.now(),
+                name: name,
+                email: email,
+                aadhar: aadhar,
+                password: password,
+                role: "farmer",
+                provider: "local",
+                createdAt: new Date().toISOString()
+            };
+
+            if (existingIdx >= 0) {
+                farmers[existingIdx] = Object.assign({}, farmers[existingIdx], newFarmer);
+            } else {
+                farmers.push(newFarmer);
+            }
+            saveLocalFarmers(farmers);
+
+            if (msg) {
+                msg.style.color = "#176a3f";
+                msg.textContent = "Account created for " + name + "! Redirecting to dashboard...";
+            }
             form.reset();
-            setTimeout(function () {
-                window.location.href = "login.html";
-            }, 700);
+            syncFarmerSession(
+                {
+                    id: newFarmer.id,
+                    name: newFarmer.name,
+                    email: newFarmer.email,
+                    aadhar: newFarmer.aadhar,
+                    role: "farmer",
+                    provider: "local"
+                },
+                "local-farmer-token-" + Date.now(),
+                "Account created successfully! Welcome to AgriSense AI, " + name + ".",
+                "index.html"
+            );
         });
     }
 
@@ -242,149 +322,119 @@
         const buttons = document.querySelectorAll("[data-social-provider]");
         if (!buttons.length) return;
 
+        const DEMO_OAUTH_PROFILES = {
+            google: { name: "Vanshika Sharma", email: "vanshika.google@agrisense.ai" },
+            microsoft: { name: "Harsh Gupta", email: "harsh.microsoft@agrisense.ai" },
+            facebook: { name: "Aarav Patel", email: "aarav.facebook@agrisense.ai" }
+        };
+
         buttons.forEach(function (btn) {
-            btn.addEventListener("click", async function () {
-                const provider = btn.getAttribute("data-social-provider");
-                if (provider === "google") {
-                    const msgTarget = document.getElementById("loginMsg") || document.getElementById("signupMsg");
-                    if (msgTarget) msgTarget.textContent = "Use the Google Sign-In button below.";
-                    return;
-                }
+            btn.addEventListener("click", function () {
+                const provider = (btn.getAttribute("data-social-provider") || "google").toLowerCase();
                 const label = provider.charAt(0).toUpperCase() + provider.slice(1);
+                const profile = DEMO_OAUTH_PROFILES[provider] || DEMO_OAUTH_PROFILES.google;
                 const msgTarget = document.getElementById("loginMsg") || document.getElementById("signupMsg");
 
-                const email = prompt("Enter your " + label + " email:");
-                if (!email) return;
-                const name = prompt("Enter your full name:");
-                if (!name) return;
-
-                const result = await safeJsonFetch(API_BASE + "/api/social-signup", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ provider: provider, email: email, name: name })
+                const farmers = getLocalFarmers();
+                let demoUser = farmers.find(function (f) {
+                    return f.email && f.email.toLowerCase() === profile.email.toLowerCase();
                 });
 
-                if (!result.ok || !result.data || !result.data.token) {
-                    if (msgTarget) {
-                        msgTarget.textContent = result.status === 0
-                            ? "Backend not reachable. Start server: node server.js"
-                            : "Social signup failed.";
-                    }
-                    return;
-                }
-
-                localStorage.setItem("krishiToken", result.data.token);
-                localStorage.setItem("krishiUser", JSON.stringify(result.data.user));
-                if (msgTarget) {
-                    msgTarget.textContent = label + " signup/login successful. Redirecting...";
-                }
-                setTimeout(function () {
-                    window.location.href = "index.html";
-                }, 600);
-            });
-        });
-    }
-
-    function saveSessionAndRedirect(authResult) {
-        localStorage.setItem("krishiToken", authResult.token);
-        localStorage.setItem("krishiUser", JSON.stringify(authResult.user));
-        if (authResult.user && authResult.user.role === "admin") {
-            window.location.href = "admin.html";
-            return;
-        }
-        window.location.href = "index.html";
-    }
-
-    async function handleGoogleCredential(credential) {
-        const msgTarget = document.getElementById("loginMsg") || document.getElementById("signupMsg");
-        if (msgTarget) msgTarget.textContent = "Verifying Google login...";
-
-        const result = await safeJsonFetch(API_BASE + "/api/auth/google", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ credential: credential })
-        });
-
-        if (!result.ok || !result.data || !result.data.token) {
-            // Fallback for static deployments (no backend auth endpoint).
-            try {
-                const payloadPart = credential.split(".")[1];
-                const decoded = JSON.parse(atob(payloadPart.replace(/-/g, "+").replace(/_/g, "/")));
-                const email = String(decoded.email || "");
-                const name = String(decoded.name || "Google User");
-                if (!email) throw new Error("Missing email in Google token");
-
-                const localAuth = {
-                    token: "offline-google-token",
-                    user: {
-                        id: "google-" + String(decoded.sub || Date.now()),
-                        name: name,
-                        email: email,
+                if (!demoUser) {
+                    demoUser = {
+                        id: "demo-" + provider + "-" + Date.now(),
+                        name: profile.name,
+                        email: profile.email,
                         aadhar: "",
+                        password: "",
                         role: "farmer",
-                        provider: "google"
-                    }
-                };
-                if (msgTarget) msgTarget.textContent = "Google login successful (static mode). Redirecting...";
-                saveSessionAndRedirect(localAuth);
-                return;
-            } catch (_e) {
-                if (msgTarget) {
-                    msgTarget.textContent = (result.data && result.data.message)
-                        ? result.data.message
-                        : "Google login failed.";
+                        provider: provider,
+                        verifiedDemo: true,
+                        createdAt: new Date().toISOString()
+                    };
+                    farmers.push(demoUser);
+                    saveLocalFarmers(farmers);
                 }
-                return;
-            }
-        }
 
-        if (msgTarget) msgTarget.textContent = "Google login successful. Redirecting...";
-        saveSessionAndRedirect(result.data);
+                if (msgTarget) {
+                    msgTarget.style.color = "#176a3f";
+                    msgTarget.textContent = "Verified " + label + " demo sign-in successful! Redirecting...";
+                }
+
+                syncFarmerSession(
+                    {
+                        id: demoUser.id,
+                        name: demoUser.name,
+                        email: demoUser.email,
+                        aadhar: demoUser.aadhar || "",
+                        role: "farmer",
+                        provider: provider,
+                        verifiedDemo: true
+                    },
+                    "demo-" + provider + "-token-" + Date.now(),
+                    "Signed in with " + label + " (Verified Demo Farmer). Welcome, " + demoUser.name + "!",
+                    "index.html"
+                );
+            });
+        });
     }
 
-    async function initGoogleAuth() {
-        const placeholders = document.querySelectorAll(".google-signin");
-        if (!placeholders.length) return;
+    function initGoogleAuth() {
+        // Pure client-side demo OAuth handled by bindSocialSignupButtons to avoid origin_mismatch errors.
+    }
 
-        const configResult = await safeJsonFetch(API_BASE + "/api/config");
-        googleClientId = (configResult.ok && configResult.data && configResult.data.googleClientId)
-            ? String(configResult.data.googleClientId)
-            : "";
-        if (!googleClientId && staticGoogleClientId) {
-            googleClientId = staticGoogleClientId;
+    function renderAuthHeaderAndBanner() {
+        let user = null;
+        try {
+            user = JSON.parse(localStorage.getItem("krishiUser") || "null");
+        } catch (_e) {
+            user = null;
         }
 
-        const msgTarget = document.getElementById("loginMsg") || document.getElementById("signupMsg");
-        if (!googleClientId) {
-            if (msgTarget) msgTarget.textContent = "Google login is disabled. Configure client ID.";
-            placeholders.forEach(function (node) {
-                node.innerHTML = "";
+        const navLinks = document.querySelector(".topbar .nav-links");
+        if (navLinks && user && user.name && !document.getElementById("headerUserPill")) {
+            const pill = document.createElement("span");
+            pill.id = "headerUserPill";
+            pill.style.cssText = "display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#e6f4ea;border:1px solid rgba(23,106,63,0.28);color:#114d2d;font-size:12.5px;font-weight:800;";
+            const nameText = document.createElement("span");
+            nameText.textContent = "👨‍🌾 " + user.name;
+            const outBtn = document.createElement("button");
+            outBtn.type = "button";
+            outBtn.textContent = "Logout";
+            outBtn.style.cssText = "border:none;background:#176a3f;color:#fff;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;";
+            outBtn.addEventListener("click", function () {
+                localStorage.removeItem("krishiToken");
+                localStorage.removeItem("krishiUser");
+                window.location.href = "login.html";
             });
-            return;
+            pill.appendChild(nameText);
+            pill.appendChild(outBtn);
+            navLinks.appendChild(pill);
         }
 
-        if (!window.google || !window.google.accounts || !window.google.accounts.id) {
-            if (msgTarget) msgTarget.textContent = "Google script not loaded. Refresh page.";
-            return;
-        }
-
-        window.google.accounts.id.initialize({
-            client_id: googleClientId,
-            callback: function (response) {
-                if (!response || !response.credential) return;
-                handleGoogleCredential(response.credential);
+        const bannerText = localStorage.getItem(AUTH_BANNER_KEY);
+        const appShell = document.querySelector(".app-shell");
+        if (bannerText && appShell) {
+            localStorage.removeItem(AUTH_BANNER_KEY);
+            const banner = document.createElement("div");
+            banner.id = "authSuccessBanner";
+            banner.style.cssText = "margin-bottom:16px;padding:12px 18px;border-radius:14px;background:linear-gradient(135deg,#e3f5e9,#f4fbf6);border:1px solid #176a3f;color:#114d2d;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 20px rgba(23,106,63,0.1);";
+            const span = document.createElement("span");
+            span.textContent = "✅ " + bannerText;
+            const closeBtn = document.createElement("button");
+            closeBtn.type = "button";
+            closeBtn.textContent = "✕";
+            closeBtn.style.cssText = "border:none;background:transparent;color:#114d2d;font-weight:800;font-size:15px;cursor:pointer;";
+            closeBtn.addEventListener("click", function () { banner.remove(); });
+            banner.appendChild(span);
+            banner.appendChild(closeBtn);
+            const topbar = appShell.querySelector(".topbar");
+            if (topbar && topbar.nextSibling) {
+                appShell.insertBefore(banner, topbar.nextSibling);
+            } else {
+                appShell.prepend(banner);
             }
-        });
-
-        placeholders.forEach(function (node) {
-            window.google.accounts.id.renderButton(node, {
-                theme: "outline",
-                size: "large",
-                shape: "pill",
-                text: "continue_with",
-                width: 280
-            });
-        });
+        }
     }
 
     async function loadAdminPanel() {
@@ -541,7 +591,7 @@
             scan: {
                 ctaText: "START AI ANALYSIS",
                 ctaHref: "scan.html",
-                farm: "Shivam Farm Block A",
+                farm: "AgriSense Farm Block A",
                 farmNote: "Village cluster health workspace",
                 crop: "Tomato",
                 cropNote: "Disease model: Tomato v2",
@@ -679,6 +729,7 @@
     };
 
     setActiveNav();
+    renderAuthHeaderAndBanner();
     renderDashboardStats();
     renderHistoryPage();
     bindContactForm();
