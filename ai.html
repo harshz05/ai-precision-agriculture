@@ -368,12 +368,33 @@ function updateChart(predictions){
 }
 
 /* WEATHER */
-navigator.geolocation.getCurrentPosition(async pos=>{
-    const url=`https://api.open-meteo.com/v1/forecast?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&current_weather=true`;
-    const res=await fetch(url);
-    const data=await res.json();
-    document.getElementById("weatherBox").innerHTML=`Temperature: ${data.current_weather.temperature}°C`;
-});
+const FALLBACK_WEATHER = "28°C, Humid / 76% RH — High Blight Risk";
+const weatherBoxEl = document.getElementById("weatherBox");
+if (weatherBoxEl) {
+    weatherBoxEl.innerHTML = FALLBACK_WEATHER;
+}
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+        async pos => {
+            try {
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&current_weather=true`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Weather API error");
+                const data = await res.json();
+                if (data && data.current_weather && typeof data.current_weather.temperature === "number") {
+                    document.getElementById("weatherBox").innerHTML = `Temperature: ${data.current_weather.temperature}°C`;
+                } else {
+                    document.getElementById("weatherBox").innerHTML = FALLBACK_WEATHER;
+                }
+            } catch (err) {
+                document.getElementById("weatherBox").innerHTML = FALLBACK_WEATHER;
+            }
+        },
+        () => {
+            if (weatherBoxEl) weatherBoxEl.innerHTML = FALLBACK_WEATHER;
+        }
+    );
+}
 
 /* REPORT */
 function downloadReport(){

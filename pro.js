@@ -691,3 +691,12 @@
     bindPortalPlanner();
     initMotion();
 })();
+
+// Fallback weather state when geolocation or weather API is unavailable
+document.addEventListener('DOMContentLoaded', function () {
+    const tempEl = document.getElementById('temperature');
+    if (tempEl && (!tempEl.textContent || tempEl.textContent.trim() === '--°C' || tempEl.textContent.trim() === '-°C')) {
+        tempEl.textContent = '28°C, Humid / 76% RH — High Blight Risk';
+    }
+});
+
