@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -27,7 +27,7 @@
 <body data-page="scan" class="scan-portal-page">
     <div class="app-shell" style="padding-bottom:0;">
         <header class="topbar portal-topbar">
-            <a class="brand" href="index.html"><span>ðŸŒ¿</span><span>AgriSense AI</span></a>
+            <a class="brand" href="index.html"><span>🌿</span><span>AgriSense AI</span></a>
             <nav class="nav-links">
                 <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
                 <a class="nav-link" data-nav="scan" href="scan.html">Scan</a>
@@ -54,7 +54,7 @@
 
     <div class="mobile-container">
         <header class="header">
-            <div class="leaf-icon">ðŸŒ¿</div>
+            <div class="leaf-icon">🌿</div>
             <h1 class="app-title">AgriSense AI</h1>
             <p class="app-subtitle">AI in Precision Agriculture</p>
         </header>
@@ -65,11 +65,11 @@
                     <p class="scan-caption">Capture a clear leaf image for best diagnosis quality.</p>
                     <p id="aiStatus" class="scan-caption" style="font-size:13px; opacity:0.9;">Loading AI model...</p>
                     <button class="btn-scan" id="scanBtn" onclick="triggerCamera()">
-                        <span class="camera-icon">ðŸ“·</span>
+                        <span class="camera-icon">📷</span>
                         <span>Start Live Scan</span>
                     </button>
-                    <button class="btn-upload" id="uploadBtn" onclick="triggerUpload()">ðŸ“ Upload Leaf Photo</button>
-                    <button class="btn-upload" id="sampleLeafBtn" onclick="triggerSampleLeaf()" style="margin-top:8px;background:#e8f5e9;color:#176a3f;border:1px solid rgba(23,106,63,0.35);">ðŸ§ª Try Sample Diseased Leaf</button>
+                    <button class="btn-upload" id="uploadBtn" onclick="triggerUpload()">📁 Upload Leaf Photo</button>
+                    <button class="btn-upload" id="sampleLeafBtn" onclick="triggerSampleLeaf()" style="margin-top:8px;background:#e8f5e9;color:#176a3f;border:1px solid rgba(23,106,63,0.35);">🧪 Try Sample Diseased Leaf</button>
                 </div>
                 <input type="file" id="fileInput" accept="image/*" style="display:none;">
             </section>
@@ -113,11 +113,11 @@
                         </div>
 
                         <div class="card weather-card">
-                            <h3 class="card-title">ðŸŒ¡ï¸ Weather Info</h3>
+                            <h3 class="card-title">🌡️ Weather Info</h3>
                             <div class="weather-info">
                                 <div class="weather-item">
                                     <span class="weather-label">Temperature</span>
-                                    <span class="weather-value" id="temperature">--Â°C</span>
+                                    <span class="weather-value" id="temperature">--°C</span>
                                 </div>
                                 <div class="weather-item">
                                     <span class="weather-label">Condition</span>
@@ -129,7 +129,7 @@
 
                     <div class="result-column">
                         <div class="card treatment-card">
-                            <h3 class="card-title">ðŸ’Š What You Should Do</h3>
+                            <h3 class="card-title">💊 What You Should Do</h3>
                             <ul class="advice-list" id="treatmentAdvice">
                                 <li>Step 1</li>
                                 <li>Step 2</li>
@@ -138,18 +138,18 @@
                         </div>
 
                         <div class="card cause-card">
-                            <h3 class="card-title">ðŸ” Why This Happened</h3>
+                            <h3 class="card-title">🔍 Why This Happened</h3>
                             <p class="cause-text" id="causeText">Explanation about the disease cause</p>
                         </div>
                     </div>
                 </div>
 
-                <button class="btn-reset" id="resetBtn">â† Scan Another Leaf</button>
+                <button class="btn-reset" id="resetBtn">← Scan Another Leaf</button>
             </section>
         </main>
 
         <footer class="footer">
-            <p>ðŸŒ± Helping farmers grow healthy crops</p>
+            <p>🌱 Helping farmers grow healthy crops</p>
         </footer>
     </div>
 
