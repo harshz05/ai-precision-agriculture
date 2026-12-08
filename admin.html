@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi AI | Admin Panel</title>
+    <link rel="stylesheet" href="pro.css?v=20260225v5">
+</head>
+<body data-page="admin">
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="index.html"><span>🌿</span><span>Krishi AI Pro</span></a>
+            <nav class="nav-links">
+                <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
+                <a class="nav-link" data-nav="scan" href="scan.html">Scan</a>
+                <a class="nav-link" data-nav="history" href="history.html">History</a>
+                <a class="nav-link" data-nav="admin" href="admin.html">Admin</a>
+                <a class="nav-link" data-nav="login" href="login.html">Login</a>
+                <a class="nav-link" data-nav="signup" href="signup.html">Signup</a>
+            </nav>
+        </header>
+
+        <section class="card page-header">
+            <h1>Admin Panel</h1>
+            <p class="muted">Backend-powered analytics and incoming messages.</p>
+            <button id="logoutBtn" class="btn btn-secondary" style="margin-top:10px;">Logout</button>
+            <p id="adminMsg" class="notice"></p>
+        </section>
+
+        <section class="grid grid-2">
+            <article class="card">
+                <h2 class="section-title">Recent Scans (API)</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Disease</th>
+                                <th>Confidence</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminScansBody"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="card">
+                <h2 class="section-title">Contact Messages (API)</h2>
+                <ul class="list" id="adminMessages"></ul>
+            </article>
+        </section>
+
+        <section class="card" style="margin-top:16px;">
+            <h2 class="section-title">Registered Users</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Aadhaar</th>
+                            <th>Role</th>
+                            <th>Provider</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUsersBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="pro.js?v=20260225a"></script>
+</body>
+</html>

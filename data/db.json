@@ -1,0 +1,82 @@
+{
+  "scans": [
+    {
+      "id": "b3b08aac-ac9d-4efb-96ad-f4cc967b3f3c",
+      "disease": "Bacterial Spot",
+      "confidence": 90.57,
+      "cause": "Bacterial infection in humid conditions.",
+      "treatment": [
+        "Spray neem oil every 7 days."
+      ],
+      "topPredictions": [
+        {
+          "className": "Bacterial Spot",
+          "confidence": "90.57"
+        },
+        {
+          "className": "Healthy",
+          "confidence": "5.85"
+        },
+        {
+          "className": "Leaf Blight",
+          "confidence": "3.52"
+        }
+      ],
+      "timestamp": "2026-02-25T16:36:48.226Z"
+    }
+  ],
+  "messages": [],
+  "users": [
+    {
+      "id": "14776b22-ce0b-4980-b787-54d4eeeff48b",
+      "name": "shivam singh",
+      "email": "killershivam6386@gmail.com",
+      "aadhar": "",
+      "password": "",
+      "role": "farmer",
+      "provider": "google",
+      "googleSub": "109493745075344644882",
+      "createdAt": "2026-02-25T15:58:51.441Z"
+    },
+    {
+      "id": "6f6167aa-ca82-443c-8f52-2b8d7a2188cd",
+      "name": "Social User",
+      "email": "social@example.com",
+      "aadhar": "",
+      "password": "",
+      "role": "farmer",
+      "provider": "google",
+      "createdAt": "2026-02-25T15:19:53.508Z"
+    },
+    {
+      "id": "9d06b8fe-0ff9-4acf-90ed-5582c3b159be",
+      "name": "Test Farmer",
+      "email": "testfarmer@example.com",
+      "aadhar": "222233334444",
+      "password": "test1234",
+      "role": "farmer",
+      "provider": "local",
+      "createdAt": "2026-02-25T15:19:53.488Z"
+    },
+    {
+      "id": "u-admin",
+      "name": "Admin",
+      "email": "admin@krishi.ai",
+      "aadhar": "999988887777",
+      "password": "admin123",
+      "role": "admin",
+      "provider": "local",
+      "createdAt": "2026-02-25T00:00:00.000Z"
+    },
+    {
+      "id": "u-farmer",
+      "name": "Farmer",
+      "email": "farmer@krishi.ai",
+      "aadhar": "111122223333",
+      "password": "farmer123",
+      "role": "farmer",
+      "provider": "local",
+      "createdAt": "2026-02-25T00:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi AI | Dashboard</title>
+    <link rel="stylesheet" href="pro.css?v=20260225v5">
+</head>
+<body data-page="dashboard">
+    <div class="app-shell app-shell-portal">
+        <header class="topbar portal-topbar">
+            <a class="brand" href="index.html"><span>🌿</span><span>Krishi AI Pro</span></a>
+            <nav class="nav-links">
+                <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
+                <a class="nav-link" data-nav="scan" href="scan.html">Scan</a>
+                <a class="nav-link" data-nav="history" href="history.html">History</a>
+                <a class="nav-link" data-nav="guide" href="guide.html">Guide</a>
+                <a class="nav-link" data-nav="about" href="about.html">About</a>
+                <a class="nav-link" data-nav="contact" href="contact.html">Contact</a>
+                <a class="nav-link" data-nav="admin" href="admin.html">Admin</a>
+                <a class="nav-link" data-nav="login" href="login.html">Login</a>
+                <a class="nav-link" data-nav="signup" href="signup.html">Signup</a>
+            </nav>
+        </header>
+
+        <section class="portal-hero">
+            <div class="utility-strip">
+                <span>🌾 Disease Alerts</span>
+                <span>📊 Farm Analytics</span>
+                <span>🧑‍🌾 Farmer Helpdesk</span>
+                <span>🔐 Secure Login</span>
+            </div>
+
+            <div class="action-panel card">
+                <div class="service-tabs">
+                    <button class="service-tab active" type="button" data-service="scan">Leaf Scan</button>
+                    <button class="service-tab" type="button" data-service="guide">Crop Guide</button>
+                    <button class="service-tab" type="button" data-service="history">History Review</button>
+                    <button class="service-tab" type="button" data-service="weather">Weather Risk</button>
+                    <button class="service-tab" type="button" data-service="notes">Farm Notes</button>
+                </div>
+
+                <div class="panel-meta">
+                    <button class="meta-pill active" type="button" data-mode="single">One Leaf</button>
+                    <button class="meta-pill" type="button" data-mode="batch">Batch Scan</button>
+                    <button class="meta-pill" type="button" data-mode="advanced">Advanced Review</button>
+                </div>
+
+                <div class="planner-grid">
+                    <article>
+                        <p class="planner-label">Farm</p>
+                        <h3 id="plannerFarm">Shivam Farm Block A</h3>
+                        <p class="muted" id="plannerFarmNote">Village cluster health workspace</p>
+                    </article>
+                    <article>
+                        <p class="planner-label">Crop</p>
+                        <h3 id="plannerCrop">Tomato</h3>
+                        <p class="muted" id="plannerCropNote">Disease model: Tomato v2</p>
+                    </article>
+                    <article>
+                        <p class="planner-label">Scan Date</p>
+                        <h3 id="plannerDate">Today</h3>
+                        <p class="muted" id="plannerDateNote">Live detection enabled</p>
+                    </article>
+                    <article>
+                        <p class="planner-label">Priority</p>
+                        <h3 id="plannerPriority">High</h3>
+                        <p class="muted" id="plannerPriorityNote">Immediate advisory mode</p>
+                    </article>
+                </div>
+
+                <div class="fare-strip">
+                    <button class="fare-chip active" type="button" data-plan="regular">Regular Advisory</button>
+                    <button class="fare-chip" type="button" data-plan="student">Student Farmer</button>
+                    <button class="fare-chip" type="button" data-plan="senior">Senior Farmer</button>
+                    <button class="fare-chip" type="button" data-plan="govt">Govt Scheme</button>
+                    <button class="fare-chip" type="button" data-plan="tracker">Disease Tracker</button>
+                </div>
+
+                <div class="govt-schemes-panel hidden" id="govtSchemesPanel">
+                    <h4>Recommended Government Schemes for Farmers</h4>
+                    <div class="govt-schemes-grid">
+                        <article class="govt-scheme-card">
+                            <p class="scheme-name">PM-KISAN</p>
+                            <p>Income support scheme for eligible farmer families.</p>
+                            <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal</a>
+                        </article>
+                        <article class="govt-scheme-card">
+                            <p class="scheme-name">PMFBY</p>
+                            <p>Crop insurance support for weather and yield losses.</p>
+                            <a href="https://pmfby.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal</a>
+                        </article>
+                        <article class="govt-scheme-card">
+                            <p class="scheme-name">Kisan Credit Card (KCC)</p>
+                            <p>Access institutional credit for crop and farm needs.</p>
+                            <a href="https://www.myscheme.gov.in/schemes/kcc" target="_blank" rel="noopener noreferrer">View Scheme</a>
+                        </article>
+                        <article class="govt-scheme-card">
+                            <p class="scheme-name">Soil Health Card</p>
+                            <p>Soil testing and nutrient recommendations for better yield.</p>
+                            <a href="https://soilhealth.dac.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal</a>
+                        </article>
+                    </div>
+                </div>
+
+                <a class="search-cta" id="panelCta" href="scan.html">START AI ANALYSIS</a>
+            </div>
+        </section>
+
+        <section class="quick-ribbon">
+            <a href="scan.html">🔍 Instant Scan</a>
+            <a href="guide.html">📘 Crop Guide</a>
+            <a href="history.html">🧾 Scan History</a>
+            <a href="admin.html">🛡️ Admin Insights</a>
+            <a href="contact.html">📞 Help Center</a>
+        </section>
+
+        <section class="offers-wrap card">
+            <div class="offers-head">
+                <h2>Farmer Intelligence Highlights</h2>
+                <a href="history.html">VIEW ALL →</a>
+            </div>
+            <div class="offers-grid">
+                <article class="offer-card">
+                    <p class="offer-tag">DISEASE PREVENTION</p>
+                    <h3>Early Spot Detection Window</h3>
+                    <p>Best results during morning natural light (7-10 AM).</p>
+                    <a href="scan.html">Scan Now</a>
+                </article>
+                <article class="offer-card">
+                    <p class="offer-tag">FARM OPERATIONS</p>
+                    <h3>Weekly Health Sweep</h3>
+                    <p>Run section-wise scans every 3 days for outbreak control.</p>
+                    <a href="history.html">Open History</a>
+                </article>
+                <article class="offer-card">
+                    <p class="offer-tag">EXPERT TIPS</p>
+                    <h3>Confidence + Cause Pairing</h3>
+                    <p>Take action only when confidence and symptom cause align.</p>
+                    <a href="guide.html">Read Guide</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="grid grid-3" style="margin-top:16px;">
+            <article class="card">
+                <div class="kpi" id="kpiTotal">0</div>
+                <div class="label">Total Scans</div>
+            </article>
+            <article class="card">
+                <div class="kpi" id="kpiDisease">0</div>
+                <div class="label">Disease Detections</div>
+            </article>
+            <article class="card">
+                <div class="kpi" id="kpiHealthy">0</div>
+                <div class="label">Healthy Results</div>
+            </article>
+        </section>
+
+        <section class="grid grid-2" style="margin-top:16px;">
+            <article class="card">
+                <h2 class="section-title">Recent Activity</h2>
+                <ul class="list" id="recentScans"></ul>
+            </article>
+            <article class="card">
+                <h2 class="section-title">Platform Features</h2>
+                <ul class="list">
+                    <li>AI-based disease detection with confidence score</li>
+                    <li>Top prediction ranking for better diagnosis visibility</li>
+                    <li>Scan history tracking for farm monitoring</li>
+                    <li>Actionable treatment and cause suggestions</li>
+                    <li>Google login + Aadhaar enabled workflow</li>
+                </ul>
+            </article>
+        </section>
+
+        <p class="footer-note">Krishi AI Pro | Built for real farm operations</p>
+    </div>
+
+    <script src="pro.js?v=20260225a"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi AI | AI Scan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pro.css?v=20260225v5">
+    <link rel="stylesheet" href="styles.css?v=20260225e">
+    <style>
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+        }
+
+        .mobile-container {
+            width: 100vw !important;
+            max-width: 100vw !important;
+            margin: 0 !important;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body data-page="scan" class="scan-portal-page">
+    <div class="app-shell" style="padding-bottom:0;">
+        <header class="topbar portal-topbar">
+            <a class="brand" href="index.html"><span>🌿</span><span>Krishi AI Pro</span></a>
+            <nav class="nav-links">
+                <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
+                <a class="nav-link" data-nav="scan" href="scan.html">Scan</a>
+                <a class="nav-link" data-nav="history" href="history.html">History</a>
+                <a class="nav-link" data-nav="guide" href="guide.html">Guide</a>
+                <a class="nav-link" data-nav="about" href="about.html">About</a>
+                <a class="nav-link" data-nav="contact" href="contact.html">Contact</a>
+                <a class="nav-link" data-nav="admin" href="admin.html">Admin</a>
+                <a class="nav-link" data-nav="login" href="login.html">Login</a>
+                <a class="nav-link" data-nav="signup" href="signup.html">Signup</a>
+            </nav>
+        </header>
+    </div>
+
+    <section class="scan-hero-banner">
+        <div class="scan-hero-inner">
+            <p class="feature-label">AI CROP SCAN SUITE</p>
+            <h2>High-accuracy disease detection for field teams</h2>
+            <p>Use live scan or upload mode to generate actionable diagnosis in seconds.</p>
+        </div>
+    </section>
+
+    <div class="mobile-container">
+        <header class="header">
+            <div class="leaf-icon">🌿</div>
+            <h1 class="app-title">Krishi AI</h1>
+            <p class="app-subtitle">Smart Crop Doctor Pro</p>
+        </header>
+
+        <main class="main-content">
+            <section class="scan-section">
+                <div class="scan-panel">
+                    <p class="scan-caption">Capture a clear leaf image for best diagnosis quality.</p>
+                    <p id="aiStatus" class="scan-caption" style="font-size:13px; opacity:0.9;">Loading AI model...</p>
+                    <button class="btn-scan" id="scanBtn" onclick="triggerCamera()">
+                        <span class="camera-icon">📷</span>
+                        <span>Start Live Scan</span>
+                    </button>
+                    <button class="btn-upload" id="uploadBtn" onclick="triggerUpload()">📁 Upload Leaf Photo</button>
+                </div>
+                <input type="file" id="fileInput" accept="image/*" style="display:none;">
+            </section>
+
+            <div id="cameraContainer" class="camera-panel" style="display:none;">
+                <div class="camera-frame">
+                    <video id="uiCamera" autoplay playsinline></video>
+                    <span class="scan-beam"></span>
+                </div>
+                <button onclick="captureFromUI()" class="btn-upload camera-capture-btn">Capture Photo</button>
+            </div>
+
+            <section id="resultSection" class="result-section hidden">
+                <div class="result-grid">
+                    <div class="result-column">
+                        <div class="card result-card">
+                            <h2 class="disease-name" id="diseaseName">Disease Name</h2>
+
+                            <div class="health-indicator" id="healthIndicator">
+                                <span class="indicator-dot"></span>
+                                <span class="indicator-text">Plant Status</span>
+                            </div>
+
+                            <div class="confidence-section">
+                                <label>Confidence Level</label>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="confidenceBar" style="width:0%"></div>
+                                </div>
+                                <p class="confidence-text" id="confidenceText">0%</p>
+                            </div>
+
+                            <div class="ranking-section">
+                                <label>Top Predictions</label>
+                                <ul class="prediction-list" id="predictionList">
+                                    <li class="prediction-item">
+                                        <span class="prediction-name">No prediction yet</span>
+                                        <span class="prediction-score">--%</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card weather-card">
+                            <h3 class="card-title">🌡️ Weather Info</h3>
+                            <div class="weather-info">
+                                <div class="weather-item">
+                                    <span class="weather-label">Temperature</span>
+                                    <span class="weather-value" id="temperature">--°C</span>
+                                </div>
+                                <div class="weather-item">
+                                    <span class="weather-label">Condition</span>
+                                    <span class="weather-value" id="weatherCondition">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-column">
+                        <div class="card treatment-card">
+                            <h3 class="card-title">💊 What You Should Do</h3>
+                            <ul class="advice-list" id="treatmentAdvice">
+                                <li>Step 1</li>
+                                <li>Step 2</li>
+                                <li>Step 3</li>
+                            </ul>
+                        </div>
+
+                        <div class="card cause-card">
+                            <h3 class="card-title">🔍 Why This Happened</h3>
+                            <p class="cause-text" id="causeText">Explanation about the disease cause</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-reset" id="resetBtn">← Scan Another Leaf</button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>🌱 Helping farmers grow healthy crops</p>
+        </footer>
+    </div>
+
+    <script>
+    let aiReady = false;
+    let uiStream = null;
+
+    function getAI(){
+        return document.getElementById("aiEngine").contentWindow;
+    }
+
+    function stopCameraStream(){
+        if(uiStream){
+            uiStream.getTracks().forEach(track => track.stop());
+            uiStream = null;
+        }
+    }
+
+    function waitForAI(){
+        if(aiReady) return true;
+        const aiStatusEl = document.getElementById("aiStatus");
+        if(aiStatusEl) aiStatusEl.innerText = "AI still loading. Please wait a few seconds.";
+        alert("AI is still starting... please wait 3-5 seconds and try again.");
+        return false;
+    }
+
+    function triggerUpload(){
+        if(!waitForAI()) return;
+        getAI().openUpload();
+    }
+
+    async function triggerCamera(){
+        if(!waitForAI()) return;
+
+        if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+            alert("Camera is not supported on this browser.");
+            return;
+        }
+
+        try {
+            stopCameraStream();
+            uiStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: { ideal: "environment" } },
+                audio: false
+            });
+
+            const video = document.getElementById("uiCamera");
+            document.getElementById("cameraContainer").style.display = "block";
+            video.srcObject = uiStream;
+            await video.play();
+        } catch (err) {
+            console.error("Camera error:", err);
+            alert("Unable to open camera. Please allow camera permission in browser settings.");
+        }
+    }
+
+    window.addEventListener("message", function(event){
+        if(event.data && event.data.type === "AI_READY"){
+            aiReady = true;
+            const aiStatusEl = document.getElementById("aiStatus");
+            if(aiStatusEl) aiStatusEl.innerText = "AI model ready for scanning.";
+            return;
+        }
+
+        const data = event.data;
+        if(!data || !data.disease) return;
+
+        const resultSection = document.getElementById("resultSection");
+        if(resultSection) resultSection.classList.remove("hidden");
+
+        document.getElementById("diseaseName").innerText = data.disease;
+        document.getElementById("confidenceText").innerText = data.confidence + "%";
+        document.getElementById("confidenceBar").style.width = data.confidence + "%";
+
+        const indicator = document.getElementById("healthIndicator");
+        if(data.disease === "Healthy"){
+            indicator.querySelector(".indicator-text").innerText = "Healthy Plant";
+            indicator.classList.remove("unhealthy");
+        } else {
+            indicator.querySelector(".indicator-text").innerText = "Disease Detected";
+            indicator.classList.add("unhealthy");
+        }
+
+        const treatments = Array.isArray(data.treatment) ? data.treatment : [data.treatment];
+        const treatmentList = document.getElementById("treatmentAdvice");
+        treatmentList.innerHTML = "";
+        treatments.filter(Boolean).forEach((tip) => {
+            const li = document.createElement("li");
+            li.innerText = tip;
+            treatmentList.appendChild(li);
+        });
+
+        const predictionList = document.getElementById("predictionList");
+        predictionList.innerHTML = "";
+        const topPredictions = Array.isArray(data.topPredictions) ? data.topPredictions : [];
+        topPredictions.forEach((item) => {
+            const li = document.createElement("li");
+            li.className = "prediction-item";
+            li.innerHTML = `<span class="prediction-name">${item.className}</span><span class="prediction-score">${item.confidence}%</span>`;
+            predictionList.appendChild(li);
+        });
+
+        if(topPredictions.length === 0){
+            const li = document.createElement("li");
+            li.className = "prediction-item";
+            li.innerHTML = '<span class="prediction-name">No prediction available</span><span class="prediction-score">--%</span>';
+            predictionList.appendChild(li);
+        }
+
+        document.getElementById("causeText").innerText = data.cause || "";
+
+        if(window.krishiApi && typeof window.krishiApi.postScan === "function"){
+            window.krishiApi.postScan({
+                disease: data.disease,
+                confidence: data.confidence,
+                treatment: treatments,
+                cause: data.cause,
+                topPredictions: topPredictions
+            });
+        }
+    });
+
+    function captureFromUI(){
+        const video = document.getElementById("uiCamera");
+        if(!video || !video.videoWidth || !video.videoHeight){
+            alert("Camera feed not ready. Please wait a moment and try again.");
+            return;
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext("2d").drawImage(video, 0, 0);
+        const imgData = canvas.toDataURL();
+
+        const iframe = document.getElementById("aiEngine");
+        const preview = iframe.contentWindow.document.getElementById("preview");
+
+        preview.src = imgData;
+        preview.onload = () => {
+            iframe.contentWindow.runPrediction(preview);
+            stopCameraStream();
+            document.getElementById("cameraContainer").style.display = "none";
+        };
+    }
+
+    window.addEventListener("beforeunload", stopCameraStream);
+    </script>
+
+    <!-- Hidden AI Engine (DO NOT REMOVE) -->
+    <iframe id="aiEngine" src="ai.html?v=20260225b" style="position:absolute; left:-9999px; width:1px; height:1px; border:0;"></iframe>
+    <script src="pro.js?v=20260225a"></script>
+</body>
+</html>

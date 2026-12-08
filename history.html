@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi AI | Scan History</title>
+    <link rel="stylesheet" href="pro.css?v=20260225v5">
+</head>
+<body data-page="history">
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="index.html"><span>🌿</span><span>Krishi AI Pro</span></a>
+            <nav class="nav-links">
+                <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
+                <a class="nav-link" data-nav="scan" href="scan.html">Scan</a>
+                <a class="nav-link" data-nav="history" href="history.html">History</a>
+                <a class="nav-link" data-nav="guide" href="guide.html">Guide</a>
+                <a class="nav-link" data-nav="about" href="about.html">About</a>
+                <a class="nav-link" data-nav="contact" href="contact.html">Contact</a>
+                <a class="nav-link" data-nav="admin" href="admin.html">Admin</a>
+                <a class="nav-link" data-nav="login" href="login.html">Login</a>
+                <a class="nav-link" data-nav="signup" href="signup.html">Signup</a>
+            </nav>
+        </header>
+
+        <section class="card">
+            <div class="page-header">
+                <h1>Scan History</h1>
+                <p class="muted">Review all previous scan results with timestamp and confidence.</p>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Disease</th>
+                            <th>Confidence</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <script src="pro.js?v=20260225a"></script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Smart Crop Advisor</title>
+
+    <!-- TensorFlow -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body{
+            margin:0;
+            font-family:system-ui;
+            background:linear-gradient(135deg,#e8f5e9,#f1f8e9);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+        .card{
+            background:white;
+            width:460px;
+            padding:26px;
+            border-radius:18px;
+            box-shadow:0 12px 30px rgba(0,0,0,0.15);
+            text-align:center;
+        }
+        #preview{
+            width:280px;
+            margin-top:15px;
+            border-radius:12px;
+        }
+        button{
+            padding:10px 15px;
+            border:none;
+            border-radius:10px;
+            background:#2e7d32;
+            color:white;
+            margin-top:10px;
+            cursor:pointer;
+        }
+        button:hover{background:#1b5e20;}
+        select{padding:6px;margin-top:8px;}
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🌿 AI Smart Crop Advisor</h1>
+
+<div id="weatherBox" style="padding:10px;border-radius:12px;background:#eef7ee;font-size:14px;">
+Checking weather...
+</div>
+
+<input type="file" id="imageUpload" accept="image/*"><br><br>
+
+<button onclick="startCamera()">📷 Scan Using Camera</button><br><br>
+<img id="preview">
+
+<div id="result">Upload a leaf image</div>
+
+<!-- Health Bar -->
+<div style="margin-top:15px;">
+    <div style="height:18px;background:#ddd;border-radius:10px;overflow:hidden;">
+        <div id="healthBar" style="height:100%;width:0%;background:green;"></div>
+    </div>
+</div>
+
+<!-- Probability Chart -->
+<canvas id="predictionChart" height="200"></canvas>
+
+<!-- MODEL TESTING MODE -->
+<h3>Model Testing Mode</h3>
+
+<select id="actualLabel">
+    <option value="">Select Actual Class</option>
+    <option>Healthy</option>
+    <option>Bacterial Spot</option>
+    <option>Leaf Blight</option>
+</select>
+
+<button onclick="recordResult()">Record Result</button>
+
+<div id="accuracyBox" style="margin-top:10px;font-weight:bold;">
+Accuracy: 0%
+</div>
+
+<h3>Recent Scans</h3>
+<ul id="history"></ul>
+
+<button onclick="downloadReport()">⬇ Download Scan Report</button>
+
+<div id="advisorBox" style="margin-top:15px;padding:12px;border-radius:12px;background:#fff8e1;">
+Daily Farm Advice loading...
+</div>
+
+</div>
+
+<script>
+
+let model;
+let chart;
+
+let totalTests=0;
+let correctTests=0;
+let lastPrediction="";
+
+/* LOAD MODEL */
+/* LOAD MODEL */
+async function init(){
+    model = await tmImage.load("model/model.json","model/metadata.json");
+    loadHistory();
+
+    // tell UI that AI is ready
+    window.parent.postMessage({type:"AI_READY"}, "*");
+}
+init();
+
+/* IMAGE UPLOAD */
+document.getElementById("imageUpload").addEventListener("change",function(e){
+    const img=document.getElementById("preview");
+    img.src=URL.createObjectURL(e.target.files[0]);
+    img.onload=()=>runPrediction(img);
+});
+
+/* PREDICTION */
+async function runPrediction(img){
+    // Prevent common misuse: if a human face is detected, stop before model inference.
+    if (window.FaceDetector) {
+        try {
+            const detector = new FaceDetector({ maxDetectedFaces: 1, fastMode: true });
+            const faces = await detector.detect(img);
+            if (faces && faces.length > 0) {
+                document.getElementById("result").innerHTML =
+                "<b>Human face detected. Please scan only a crop leaf.</b>";
+                speak("Please scan only a crop leaf");
+                return;
+            }
+        } catch (_e) {
+            // Ignore detector errors and continue with model prediction.
+        }
+    }
+
+    const prediction = await model.predict(img);
+
+    // show graph
+    updateChart(prediction);
+
+    // sort highest probability first
+    const sortedPredictions = [...prediction].sort((a,b)=>b.probability-a.probability);
+
+    const topClass = sortedPredictions[0].className;
+    const topProb = sortedPredictions[0].probability;
+    const secondProb = sortedPredictions[1] ? sortedPredictions[1].probability : 0;
+    const confidence = (topProb*100).toFixed(2);
+    const topPredictions = sortedPredictions.slice(0,3).map((item)=>({
+        className: item.className,
+        confidence: (item.probability*100).toFixed(2)
+    }));
+
+    lastPrediction = topClass;
+
+    /* ---------------- IMAGE VALIDATION FILTER ---------------- */
+
+    const notLeafCandidate = sortedPredictions.find(p => p.className === "Not Leaf");
+    const notLeafProb = notLeafCandidate ? notLeafCandidate.probability : 0;
+    const leafScore = estimateLeafScore(img);
+
+    // 1) Not a leaf (faces, hands, objects)
+    if((topClass === "Not Leaf" && topProb > 0.18) || notLeafProb > 0.35){
+        document.getElementById("result").innerHTML =
+        "<b>This is not a plant leaf. Please scan a crop leaf.</b>";
+        speak("This is not a leaf");
+        return;
+    }
+
+    // 1b) Low vegetation profile + weak model certainty => likely human/object.
+    if(leafScore < 0.06 && topProb < 0.90){
+        document.getElementById("result").innerHTML =
+        "<b>Image seems non-leaf. Please capture a close photo of a crop leaf.</b>";
+        speak("Please capture a crop leaf image");
+        return;
+    }
+
+    // 2) Model confused (usually face or background)
+    if((topProb - secondProb) < 0.20){
+        document.getElementById("result").innerHTML =
+        "<b>Image unclear. Capture only a single leaf.</b>";
+        speak("Image unclear. Capture leaf properly");
+        return;
+    }
+
+    // 3) Low confidence image
+    if(topProb < 0.55){
+        document.getElementById("result").innerHTML =
+        "<b>Low confidence detection. Move camera closer to leaf.</b>";
+        speak("Move camera closer to leaf");
+        return;
+    }
+
+    /* ---------------- HEALTH BAR ---------------- */
+
+    let health = topClass==="Healthy" ? confidence : (100-confidence);
+    document.getElementById("healthBar").style.width = health+"%";
+
+    /* ---------------- DISEASE INFO ---------------- */
+
+    let treatment="", cause="";
+
+    if(topClass==="Healthy"){
+        treatment="No treatment required.";
+        cause="Plant healthy.";
+    }
+
+    else if(topClass==="Bacterial Spot"){
+        treatment="Spray neem oil every 7 days.";
+        cause="Bacterial infection in humid conditions.";
+    }
+
+    else if(topClass==="Leaf Blight"){
+        treatment="Apply fungicide and reduce watering.";
+        cause="Fungal infection from excess moisture.";
+    }
+
+   document.getElementById("result").innerHTML=
+"<b>Disease:</b> "+topClass+"<br>"+
+"Confidence: "+confidence+"%<br><br>"+
+"<b>Treatment:</b> "+treatment+
+"<br><b>Cause:</b> "+cause;
+
+// Send result to farmer UI
+window.parent.postMessage({
+    disease: topClass,
+    confidence: confidence,
+    treatment: treatment,
+    cause: cause,
+    topPredictions: topPredictions
+}, "*");
+
+saveHistory(topClass,confidence);
+speak("Disease detected "+topClass);
+}
+
+function estimateLeafScore(img){
+    const c = document.createElement("canvas");
+    c.width = 64;
+    c.height = 64;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(img, 0, 0, 64, 64);
+    const data = ctx.getImageData(0, 0, 64, 64).data;
+
+    let vegetationVotes = 0;
+    let total = 0;
+    for(let i=0; i<data.length; i+=4){
+        const r = data[i] / 255;
+        const g = data[i+1] / 255;
+        const b = data[i+2] / 255;
+        // Excess Green index: common quick proxy for vegetation.
+        const exg = (2 * g) - r - b;
+        if(exg > 0.08) vegetationVotes++;
+        total++;
+    }
+    return total ? (vegetationVotes / total) : 0;
+}
+/* RECORD ACCURACY */
+function recordResult(){
+    const actual=document.getElementById("actualLabel").value;
+    if(!actual||!lastPrediction){
+        alert("Run a prediction first.");
+        return;
+    }
+    totalTests++;
+    if(actual===lastPrediction) correctTests++;
+
+    const accuracy=((correctTests/totalTests)*100).toFixed(2);
+    document.getElementById("accuracyBox").innerText=
+    "Accuracy: "+accuracy+"% ("+correctTests+"/"+totalTests+")";
+}
+
+/* CAMERA */
+/* CAMERA (shared with UI) */
+
+
+/* HISTORY */
+function saveHistory(disease,confidence){
+    const h=JSON.parse(localStorage.getItem("scanHistory"))||[];
+    h.unshift({disease,confidence,time:new Date().toLocaleTimeString()});
+    if(h.length>5)h.pop();
+    localStorage.setItem("scanHistory",JSON.stringify(h));
+    loadHistory();
+}
+function loadHistory(){
+    const h=JSON.parse(localStorage.getItem("scanHistory"))||[];
+    const list=document.getElementById("history");
+    list.innerHTML="";
+    h.forEach(i=>{
+        const li=document.createElement("li");
+        li.innerText=`${i.time} - ${i.disease} (${i.confidence}%)`;
+        list.appendChild(li);
+    });
+}
+
+/* VOICE */
+function speak(text){
+    const s=new SpeechSynthesisUtterance(text);
+    s.lang="en-IN";
+    speechSynthesis.cancel();
+    speechSynthesis.speak(s);
+}
+
+/* CHART */
+function updateChart(predictions){
+    const labels=predictions.map(p=>p.className);
+    const values=predictions.map(p=>(p.probability*100).toFixed(2));
+
+    if(chart) chart.destroy();
+
+    chart=new Chart(document.getElementById("predictionChart"),{
+        type:"bar",
+        data:{labels:labels,datasets:[{label:"Confidence %",data:values,backgroundColor:["#4caf50","#ff9800","#f44336","#9e9e9e"]}]},
+        options:{scales:{y:{beginAtZero:true,max:100}}}
+    });
+}
+
+/* WEATHER */
+navigator.geolocation.getCurrentPosition(async pos=>{
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&current_weather=true`;
+    const res=await fetch(url);
+    const data=await res.json();
+    document.getElementById("weatherBox").innerHTML=`Temperature: ${data.current_weather.temperature}°C`;
+});
+
+/* REPORT */
+function downloadReport(){
+    const canvas=document.createElement("canvas");
+    canvas.width=500;canvas.height=300;
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,500,300);
+    ctx.fillStyle="#000";ctx.font="20px Arial";
+    ctx.fillText("AI Crop Report",150,50);
+    ctx.fillText(document.getElementById("result").innerText,50,120);
+    const a=document.createElement("a");
+    a.href=canvas.toDataURL();
+    a.download="report.png";
+    a.click();
+}
+// ===== allow parent UI to control AI =====
+
+// expose upload to index.html
+window.openUpload = function(){
+    const input = document.getElementById("imageUpload");
+    if(input){
+        input.click();
+    }
+};
+
+// expose camera to index.html
+window.openCamera = function(){};
+// receive captured image from UI
+window.receiveImage = function(imageData){
+    const img = document.getElementById("preview");
+    img.src = imageData;
+
+    img.onload = () => {
+        runPrediction(img);
+    };
+};
+    
+
+</script>
+
+</body>
+</html>

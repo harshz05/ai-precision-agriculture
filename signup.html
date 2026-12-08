@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi AI | Signup</title>
+    <link rel="stylesheet" href="pro.css?v=20260225v5">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+        window.KRISHI_GOOGLE_CLIENT_ID = "102669257774-i5rs0emubi5g1s21q6al88lobvasmbfd.apps.googleusercontent.com";
+    </script>
+</head>
+<body data-page="signup" class="auth-page">
+    <div class="app-shell app-shell-portal">
+        <header class="topbar portal-topbar">
+            <a class="brand" href="index.html"><span>🌿</span><span>Krishi AI Pro</span></a>
+            <nav class="nav-links">
+                <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
+                <a class="nav-link" data-nav="scan" href="scan.html">Scan</a>
+                <a class="nav-link" data-nav="login" href="login.html">Login</a>
+                <a class="nav-link" data-nav="signup" href="signup.html">Signup</a>
+            </nav>
+        </header>
+
+        <section class="auth-layout">
+            <aside class="auth-showcase card">
+                <p class="feature-label">NEW FARMER ONBOARDING</p>
+                <h1>Create Your Digital Crop Health Workspace</h1>
+                <p class="muted">Join Krishi AI to store scan history, receive treatment guidance, and manage farm decisions professionally.</p>
+                <ul class="list">
+                    <li>Aadhaar-linked secure identity</li>
+                    <li>One-click Google signup</li>
+                    <li>Farmer-first dashboard and alerts</li>
+                </ul>
+            </aside>
+
+            <section class="card auth-card">
+                <div class="page-header">
+                    <h1>Farmer Signup</h1>
+                    <p class="muted">Create your account with Aadhaar-linked details.</p>
+                </div>
+
+                <form id="signupForm" class="contact-form">
+                    <input id="signupName" type="text" placeholder="Full name" required>
+                    <input id="signupEmail" type="email" placeholder="Email" required>
+                    <input id="signupAadhar" type="text" inputmode="numeric" maxlength="12" placeholder="Aadhaar number (12 digits)" required>
+                    <input id="signupPassword" type="password" placeholder="Password" minlength="6" required>
+                    <button class="btn btn-primary" type="submit">Create Account</button>
+                </form>
+
+                <div style="display:grid; gap:8px; margin-top:14px;">
+                    <div class="google-signin"></div>
+                    <button type="button" class="btn btn-secondary" data-social-provider="microsoft">Signup with Microsoft</button>
+                    <button type="button" class="btn btn-secondary" data-social-provider="facebook">Signup with Facebook</button>
+                </div>
+
+                <p class="muted" style="margin-top:10px;">Already have account? <a href="login.html" style="color:#1f7a3f;font-weight:700;">Login</a></p>
+                <p id="signupMsg" class="notice"></p>
+            </section>
+        </section>
+    </div>
+
+    <script src="pro.js?v=20260225a"></script>
+</body>
+</html>

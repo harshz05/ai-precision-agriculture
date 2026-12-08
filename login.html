@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi AI | Login</title>
+    <link rel="stylesheet" href="pro.css?v=20260225v5">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+        window.KRISHI_GOOGLE_CLIENT_ID = "102669257774-i5rs0emubi5g1s21q6al88lobvasmbfd.apps.googleusercontent.com";
+    </script>
+</head>
+<body data-page="login" class="auth-page">
+    <div class="app-shell app-shell-portal">
+        <header class="topbar portal-topbar">
+            <a class="brand" href="index.html"><span>🌿</span><span>Krishi AI Pro</span></a>
+            <nav class="nav-links">
+                <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
+                <a class="nav-link" data-nav="scan" href="scan.html">Scan</a>
+                <a class="nav-link" data-nav="admin" href="admin.html">Admin</a>
+                <a class="nav-link" data-nav="signup" href="signup.html">Signup</a>
+            </nav>
+        </header>
+
+        <section class="auth-layout">
+            <aside class="auth-showcase card">
+                <p class="feature-label">FARMER ACCESS</p>
+                <h1>Welcome Back to Smart Crop Operations</h1>
+                <p class="muted">Track disease patterns, review AI confidence, and manage farm actions from one intelligent dashboard.</p>
+                <ul class="list">
+                    <li>Secure email + Aadhaar login</li>
+                    <li>Google sign-in enabled</li>
+                    <li>Fast scan-to-advisory workflow</li>
+                </ul>
+            </aside>
+
+            <section class="card auth-card">
+                <div class="page-header">
+                    <h1>Login</h1>
+                    <p class="muted">Farmers can login with email or Aadhaar + password.</p>
+                </div>
+                <form id="loginForm" class="contact-form">
+                    <input id="loginIdentifier" type="text" placeholder="Email or Aadhaar number" required>
+                    <input id="loginPassword" type="password" placeholder="Password" required>
+                    <button class="btn btn-primary" type="submit">Login</button>
+                </form>
+                <div style="display:grid; gap:8px; margin-top:12px;">
+                    <div class="google-signin"></div>
+                    <button type="button" class="btn btn-secondary" data-social-provider="microsoft">Continue with Microsoft</button>
+                    <button type="button" class="btn btn-secondary" data-social-provider="facebook">Continue with Facebook</button>
+                </div>
+                <p class="muted" style="margin-top:10px;">No account? <a href="signup.html" style="color:#1f7a3f;font-weight:700;">Create one</a></p>
+                <p class="muted" style="margin-top:6px;">Demo admin: admin@krishi.ai / admin123</p>
+                <p id="loginMsg" class="notice"></p>
+            </section>
+        </section>
+    </div>
+
+    <script src="pro.js?v=20260225a"></script>
+</body>
+</html>
