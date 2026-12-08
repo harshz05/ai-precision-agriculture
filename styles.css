@@ -55,18 +55,40 @@ body {
     width: 100%;
     max-width: none;
     margin: 0;
-    background-color: var(--white);
+    background-color: var(--bg);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     box-shadow: none;
 }
 
+@keyframes grad {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes flt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(6deg); }
+}
+
+@keyframes up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+}
+
 /* Header */
 .header {
-    background: linear-gradient(120deg, #1b5e20, #43a047, #f9a825);
-    background-size: 200% 200%;
-    animation: khetiHeaderFlow 10s ease infinite;
+    background: linear-gradient(90deg, #1b5e20, #43a047, #f9a825, #43a047, #1b5e20);
+    background-size: 300% 100%;
+    animation: grad 12s ease infinite;
     color: #ffffff;
     padding: 36px 20px;
     text-align: center;
@@ -75,16 +97,11 @@ body {
     overflow: hidden;
 }
 
-@keyframes khetiHeaderFlow {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
 .leaf-icon {
     font-size: 48px;
-    display: block;
+    display: inline-block;
     margin-bottom: 10px;
+    animation: flt 3s ease-in-out infinite;
 }
 
 .app-title {

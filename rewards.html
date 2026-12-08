@@ -8,10 +8,12 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         .eco-hero {
-            background: linear-gradient(135deg, #114d2d 0%, #176a3f 55%, #238c54 100%);
+            background: linear-gradient(120deg, #2e7d32, #00acc1, #f9a825, #ef6c00, #2e7d32);
+            background-size: 300% 300%;
+            animation: grad 10s ease infinite;
             color: #ffffff;
-            border-radius: 22px;
-            padding: 26px 28px;
+            border-radius: 18px;
+            padding: 28px;
             box-shadow: var(--shadow-strong);
             display: flex;
             flex-wrap: wrap;
@@ -19,6 +21,8 @@
             justify-content: space-between;
             gap: 18px;
             margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
         }
         .eco-hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
         .eco-hero p { opacity: 0.92; max-width: 650px; line-height: 1.5; }
@@ -114,15 +118,15 @@
             padding: 9px 14px;
             border-radius: 10px;
             border: none;
-            background: linear-gradient(135deg, #2e7d32, #43a047 60%, #00acc1);
+            background: linear-gradient(90deg, #43a047, #f9a825);
             color: #ffffff;
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
             box-shadow: 0 8px 18px rgba(46, 125, 50, 0.22);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .eco-btn:hover { box-shadow: 0 12px 24px rgba(0, 172, 193, 0.28); transform: translateY(-2px); }
+        .eco-btn:hover { box-shadow: 0 12px 24px rgba(46, 125, 50, 0.32); transform: scale(1.06); }
         .eco-btn.secondary {
             background: #eaf6ee;
             color: #176a3f;

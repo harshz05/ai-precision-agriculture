@@ -467,27 +467,28 @@
     }
 
     function launchEmojiConfetti(count) {
-        const emojis = ["🌱", "🍃", "💧", "🌾", "✨"];
-        const total = count || 22;
+        const emojis = ["🌱", "🍓", "🥬", "🍅", "🍃", "💧"];
+        const total = count || 24;
+        if (!document.getElementById("khetiEmojiConfettiStyle")) {
+            const st = document.createElement("style");
+            st.id = "khetiEmojiConfettiStyle";
+            st.textContent = "@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}85%{opacity:1;}100%{transform:translateY(105vh) rotate(540deg);opacity:0;}}.emoji-confetti-piece{position:fixed;top:-32px;z-index:10005;pointer-events:none;user-select:none;animation:fall 2.4s cubic-bezier(0.22,0.61,0.36,1) forwards;}";
+            document.head.appendChild(st);
+        }
         for (let i = 0; i < total; i++) {
             const el = document.createElement("span");
             el.className = "emoji-confetti-piece";
             el.textContent = emojis[i % emojis.length];
             el.style.left = (Math.random() * 96 + 2) + "vw";
             el.style.animationDelay = (Math.random() * 0.45) + "s";
-            el.style.fontSize = (20 + Math.floor(Math.random() * 12)) + "px";
-            if (!document.getElementById("khetiEmojiConfettiStyle")) {
-                const st = document.createElement("style");
-                st.id = "khetiEmojiConfettiStyle";
-                st.textContent = ".emoji-confetti-piece{position:fixed;top:-32px;z-index:10005;pointer-events:none;user-select:none;animation:emojiConfettiDrop 2.4s cubic-bezier(0.22,0.61,0.36,1) forwards;}@keyframes emojiConfettiDrop{0%{transform:translateY(0) rotate(0deg) scale(.9);opacity:1;}85%{opacity:1;}100%{transform:translateY(104vh) rotate(360deg) scale(1.15);opacity:0;}}";
-                document.head.appendChild(st);
-            }
+            el.style.fontSize = (22 + Math.floor(Math.random() * 12)) + "px";
             document.body.appendChild(el);
             setTimeout(() => el.remove(), 2900);
         }
     }
 
     const LANG_KEY = "agrisense_lang";
+    const THEME_KEY = "agrisense_theme";
 
     const HI_DICT = {
         "Dashboard": "डैशबोर्ड",
@@ -501,6 +502,12 @@
         "Admin": "एडमिन",
         "Login": "लॉगिन",
         "Signup": "साइनअप",
+        "AI for Smarter, Precision Agriculture": "स्मार्ट और सटीक कृषि के लिए एआई",
+        "Early leaf disease detection, smart NPK & irrigation scheduling, weather & pest risk advisories, and Eco Rewards — built for modern farms.": "प्रारंभिक पत्ती रोग पहचान, स्मार्ट एनपीके और सिंचाई योजना, मौसम सलाह और इको रिवॉर्ड्स — आधुनिक खेतों के लिए।",
+        "📷 Scan Crop Leaf": "📷 पत्ती स्कैन करें",
+        "🧪 AI Field Analysis": "🧪 एआई खेत विश्लेषण",
+        "🏆 Eco Rewards": "🏆 इको रिवॉर्ड्स",
+        "📘 Crop Guide": "📘 फसल गाइड",
         "START AI ANALYSIS": "एआई विश्लेषण शुरू करें",
         "High-accuracy disease detection for field teams": "खेतों के लिए सटीक फसल रोग पहचान",
         "Use live scan or upload mode to generate actionable diagnosis in seconds.": "सेकंडों में सटीक निदान के लिए लाइव स्कैन या फोटो अपलोड का उपयोग करें।",
@@ -521,7 +528,8 @@
         "Simulate Next Forecast": "अगला पूर्वानुमान देखें",
         "Open Eco Rewards →": "इको रिवॉर्ड्स खोलें →",
         "Check Field Health →": "खेत स्वास्थ्य जांचें →",
-        "AI in Precision Agriculture": "प्रिसिशन कृषि में एआई"
+        "AI in Precision Agriculture": "प्रिसिशन कृषि में एआई",
+        "▶ Trace Cycle": "▶ चक्र देखें"
     };
 
     function applyLanguage(lang) {
@@ -531,6 +539,7 @@
         const selectors = [
             ".nav-link",
             ".ai-topbar nav a",
+            ".kheti-hero-banner h1", ".kheti-hero-banner p", ".hero-pill-btn",
             ".hero h1", ".hero p",
             ".eco-hero h1", ".eco-hero p",
             ".scan-hero-inner h2", ".scan-hero-inner p",
@@ -559,15 +568,25 @@
         }
     }
 
+    function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+        const themeBtn = document.getElementById("khetiThemeToggle");
+        if (themeBtn) {
+            themeBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+        }
+    }
+
     function injectFloatingProduceIcons() {
-        const heroes = document.querySelectorAll(".portal-hero, .scan-hero-inner, .eco-hero, .header, .auth-showcase");
+        const heroes = document.querySelectorAll(".scan-hero-inner, .eco-hero, .header, .auth-showcase, .page-header");
         const icons = ["🍅", "🌱", "🥬", "💧", "🌾"];
         const positions = [
-            { top: "14%", left: "6%", delay: "0s" },
-            { top: "20%", right: "8%", delay: "1.1s" },
-            { bottom: "16%", left: "14%", delay: "2.2s" },
-            { bottom: "18%", right: "14%", delay: "0.7s" },
-            { top: "48%", right: "4%", delay: "1.6s" }
+            { top: "12%", left: "5%", delay: "0s" },
+            { top: "18%", right: "7%", delay: "1.0s" },
+            { bottom: "14%", left: "12%", delay: "2.0s" },
+            { bottom: "16%", right: "14%", delay: "0.6s" },
+            { top: "46%", right: "3%", delay: "1.5s" }
         ];
         heroes.forEach((hero) => {
             if (hero.querySelector(".floating-produce-layer")) return;
@@ -607,9 +626,21 @@
                 applyLanguage(cur === "en" ? "hi" : "en");
             });
             navContainer.appendChild(btn);
+
+            const themeBtn = document.createElement("button");
+            themeBtn.id = "khetiThemeToggle";
+            themeBtn.type = "button";
+            themeBtn.className = "lang-toggle-btn";
+            themeBtn.textContent = "🌙 Dark";
+            themeBtn.addEventListener("click", () => {
+                const cur = localStorage.getItem(THEME_KEY) || "light";
+                applyTheme(cur === "dark" ? "light" : "dark");
+            });
+            navContainer.appendChild(themeBtn);
         }
 
         injectFloatingProduceIcons();
+        applyTheme(localStorage.getItem(THEME_KEY) || "light");
         const savedLang = localStorage.getItem(LANG_KEY) || "en";
         if (savedLang === "hi") {
             applyLanguage("hi");

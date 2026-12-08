@@ -697,7 +697,7 @@
     }
 
     function initMotion() {
-        const items = document.querySelectorAll(".hero, .card, .cta-banner, .topbar");
+        const items = document.querySelectorAll(".hero, .card, .cta-banner");
         items.forEach(function (item, index) {
             if (!item.classList.contains("reveal")) {
                 item.classList.add("reveal");

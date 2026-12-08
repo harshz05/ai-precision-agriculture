@@ -45,13 +45,33 @@
 
 body {
     font-family: "Manrope", "Segoe UI", sans-serif;
-    color: var(--text);
-    background:
-        radial-gradient(circle at 8% 14%, #f9fffb 0%, rgba(249, 255, 251, 0) 40%),
-        radial-gradient(circle at 90% 3%, #d9f4df 0%, rgba(217, 244, 223, 0) 35%),
-        linear-gradient(160deg, var(--bg), var(--bg-strong));
+    color: var(--tx);
+    background: var(--bg);
     min-height: 100vh;
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@keyframes grad {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes flt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(6deg); }
+}
+
+@keyframes up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
 }
 
 a {
@@ -84,27 +104,19 @@ a {
 .topbar {
     position: sticky;
     top: 10px;
-    z-index: 10;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
     padding: 14px 18px;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    background: linear-gradient(120deg, #1b5e20, #43a047, #f9a825);
-    background-size: 200% 200%;
-    animation: khetiGradShift 12s ease infinite;
+    background: linear-gradient(90deg, #1b5e20, #43a047, #f9a825, #43a047, #1b5e20);
+    background-size: 300% 100%;
+    animation: grad 12s ease infinite;
     border-radius: 18px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 14px 32px rgba(27, 94, 32, 0.2);
+    box-shadow: 0 14px 32px rgba(27, 94, 32, 0.22);
     margin-bottom: 22px;
-}
-
-@keyframes khetiGradShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
 }
 
 .brand {
@@ -115,6 +127,12 @@ a {
     letter-spacing: 0.2px;
     color: #ffffff;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.brand span:first-child {
+    display: inline-block;
+    animation: flt 3s ease-in-out infinite;
+    font-size: 1.3rem;
 }
 
 .nav-links {
@@ -229,13 +247,18 @@ a {
 }
 
 .btn:hover {
-    transform: translateY(-1px);
+    transform: scale(1.04);
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #2e7d32, #43a047 55%, #00acc1);
+    background: linear-gradient(90deg, #43a047, #f9a825);
     color: #ffffff;
     box-shadow: 0 10px 22px rgba(46, 125, 50, 0.28);
+}
+
+.btn-primary:hover {
+    transform: scale(1.06);
+    box-shadow: 0 14px 28px rgba(46, 125, 50, 0.36);
 }
 
 .btn-secondary {
@@ -258,20 +281,20 @@ a {
 }
 
 .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--card);
+    border: 1px solid var(--bd);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     padding: 18px;
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
+    animation: up 0.5s ease both;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.card:hover {
+.card:hover,
+.card.reveal.in-view:hover {
     transform: translateY(-4px);
-    border-color: rgba(46, 125, 50, 0.35);
-    box-shadow: 0 18px 38px rgba(46, 125, 50, 0.16);
+    border-color: rgba(46, 125, 50, 0.4);
+    box-shadow: 0 18px 38px rgba(46, 125, 50, 0.2);
 }
 
 .kpi {
@@ -398,6 +421,21 @@ th {
 
 .page-header {
     margin-bottom: 14px;
+}
+
+section.page-header {
+    padding: 24px 26px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #2e7d32, #00acc1, #f9a825, #ef6c00, #2e7d32);
+    background-size: 300% 300%;
+    animation: grad 10s ease infinite;
+    color: #ffffff;
+    box-shadow: var(--shadow-strong);
+    margin-bottom: 20px;
+}
+
+section.page-header .muted {
+    color: rgba(255, 255, 255, 0.92);
 }
 
 .page-header h1 {
@@ -542,9 +580,9 @@ textarea {
 }
 
 .portal-topbar {
-    background: linear-gradient(120deg, #1b5e20, #43a047, #f9a825);
-    background-size: 200% 200%;
-    animation: khetiGradShift 12s ease infinite;
+    background: linear-gradient(90deg, #1b5e20, #43a047, #f9a825, #43a047, #1b5e20);
+    background-size: 300% 100%;
+    animation: grad 12s ease infinite;
     border-color: rgba(255, 255, 255, 0.25);
 }
 
@@ -562,32 +600,97 @@ textarea {
 
 .portal-hero {
     position: relative;
-    border-radius: 24px;
-    padding: 16px 16px 72px;
-    background-image:
-        linear-gradient(170deg, rgba(12, 28, 16, 0.55), rgba(12, 28, 16, 0.55)),
-        url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80');
-    background-size: cover;
-    background-position: center;
-    box-shadow: var(--shadow-strong);
+    border-radius: 20px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.kheti-hero-banner {
+    position: relative;
+    border-radius: 18px;
+    padding: 34px 28px;
+    margin-bottom: 18px;
+    color: #ffffff;
+    background: linear-gradient(120deg, #2e7d32, #00acc1, #f9a825, #ef6c00, #2e7d32);
+    background-size: 300% 300%;
+    animation: grad 10s ease infinite;
+    box-shadow: 0 20px 44px rgba(46, 125, 50, 0.24);
     overflow: hidden;
+}
+
+.kheti-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+}
+
+.kheti-hero-banner h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.16;
+    margin-bottom: 10px;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+.kheti-hero-banner p {
+    font-size: 1.02rem;
+    opacity: 0.96;
+    margin-bottom: 18px;
+    line-height: 1.55;
+}
+
+.kheti-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hero-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1b5e20;
+    font-weight: 800;
+    font-size: 0.92rem;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hero-pill-btn:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.kheti-float-emoji {
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.34;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    animation: flt 4s ease-in-out infinite;
 }
 
 .utility-strip {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    color: #dff5e7;
-    font-weight: 700;
+    color: var(--g);
+    font-weight: 800;
     font-size: 0.86rem;
-    padding: 6px 4px 16px;
+    padding: 6px 4px 12px;
 }
 
 .action-panel {
-    max-width: 1120px;
+    max-width: 100%;
     margin: 0 auto;
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--card);
 }
 
 .service-tabs {
@@ -646,7 +749,7 @@ textarea {
 .planner-grid article {
     padding: 14px;
     border-right: 1px solid var(--border);
-    background: #fff;
+    background: var(--card);
 }
 
 .planner-grid article:last-child {
@@ -743,7 +846,7 @@ textarea {
 
 .search-cta {
     width: 260px;
-    margin: 16px auto -44px;
+    margin: 16px auto 0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -751,18 +854,18 @@ textarea {
     border-radius: 999px;
     font-weight: 800;
     color: #fff;
-    background: linear-gradient(90deg, #2d8fff, #1f54dc);
-    box-shadow: 0 16px 28px rgba(27, 84, 213, 0.4);
+    background: linear-gradient(90deg, #43a047, #f9a825);
+    box-shadow: 0 12px 24px rgba(46, 125, 50, 0.28);
 }
 
 .quick-ribbon {
-    margin: -18px auto 0;
+    margin: 18px auto 0;
     width: fit-content;
     max-width: 100%;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 999px;
     padding: 8px;
@@ -773,7 +876,7 @@ textarea {
     padding: 8px 14px;
     border-radius: 999px;
     font-weight: 700;
-    color: #355247;
+    color: var(--tx);
 }
 
 .quick-ribbon a:hover {
@@ -935,16 +1038,16 @@ textarea {
 }
 
 .scan-hero-inner {
+    position: relative;
+    overflow: hidden;
     border-radius: 18px;
-    border: 1px solid rgba(255,255,255,0.16);
-    background:
-        linear-gradient(140deg, rgba(22, 56, 34, 0.92), rgba(14, 50, 70, 0.9)),
-        url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=80');
-    background-size: cover;
-    background-position: center;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: linear-gradient(120deg, #2e7d32, #00acc1, #f9a825, #ef6c00, #2e7d32);
+    background-size: 300% 300%;
+    animation: grad 10s ease infinite;
     box-shadow: var(--shadow-strong);
-    padding: 22px;
-    color: #edfff4;
+    padding: 26px 24px;
+    color: #ffffff;
 }
 
 .scan-hero-inner h2 {
@@ -973,15 +1076,15 @@ textarea {
 
 /* ===== KhetiAI Visual Theme, Floating Produce, Confetti, Toggle & Guide Widgets ===== */
 .search-cta {
-    background: linear-gradient(135deg, #2e7d32, #43a047 55%, #00acc1) !important;
+    background: linear-gradient(90deg, #43a047, #f9a825) !important;
     color: #ffffff !important;
     box-shadow: 0 12px 24px rgba(46, 125, 50, 0.28);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .search-cta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 30px rgba(0, 172, 193, 0.32);
+    transform: scale(1.06);
+    box-shadow: 0 16px 30px rgba(46, 125, 50, 0.34);
 }
 
 .lang-toggle-btn {
@@ -1017,31 +1120,20 @@ textarea {
 
 .floating-produce-item {
     position: absolute;
-    font-size: 26px;
-    opacity: 0.28;
-    animation: floatProduce 7s ease-in-out infinite;
+    font-size: 36px;
+    opacity: 0.34;
+    animation: flt 4s ease-in-out infinite;
     user-select: none;
-}
-
-@keyframes floatProduce {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-14px) rotate(10deg); }
 }
 
 .emoji-confetti-piece {
     position: fixed;
     top: -32px;
-    font-size: 24px;
+    font-size: 26px;
     z-index: 10005;
     pointer-events: none;
     user-select: none;
-    animation: emojiConfettiDrop 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-}
-
-@keyframes emojiConfettiDrop {
-    0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 1; }
-    85% { opacity: 1; }
-    100% { transform: translateY(104vh) rotate(360deg) scale(1.15); opacity: 0; }
+    animation: fall 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 
 /* Guide Widget A: Chemical vs AI Precision Comparison Slider */
