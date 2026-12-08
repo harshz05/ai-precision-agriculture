@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>AI Smart Crop Advisor</title>
+    <title>AgriSense AI — AI in Precision Agriculture</title>
 
     <!-- TensorFlow -->
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
@@ -51,7 +51,8 @@
 
 <div class="card">
 
-<h1>🌿 AI Smart Crop Advisor</h1>
+<h1>🌿 AgriSense AI</h1>
+<p style="margin-top:-10px;color:#2e7d32;font-size:14px;font-weight:600;">AI in Precision Agriculture</p>
 
 <div id="weatherBox" style="padding:10px;border-radius:12px;background:#eef7ee;font-size:14px;">
 Checking weather...
@@ -97,6 +98,45 @@ Accuracy: 0%
 
 <div id="advisorBox" style="margin-top:15px;padding:12px;border-radius:12px;background:#fff8e1;">
 Daily Farm Advice loading...
+</div>
+
+<hr style="margin:22px 0;border:none;border-top:1px solid #e0e0e0;">
+
+<div style="text-align:left;">
+    <h3 style="margin-bottom:8px;color:#1b5e20;">💧 Smart NPK &amp; Irrigation Dosage Calculator</h3>
+    <form id="npkCalculatorForm" style="display:flex;flex-direction:column;gap:8px;font-size:14px;">
+        <label>Crop Type:
+            <select id="calcCrop" style="width:100%;padding:6px;border-radius:8px;border:1px solid #ccc;">
+                <option value="rice">Rice</option>
+                <option value="wheat">Wheat</option>
+                <option value="tomato">Tomato</option>
+                <option value="maize">Maize</option>
+                <option value="potato">Potato</option>
+            </select>
+        </label>
+        <label>Soil Moisture (%):
+            <input id="calcMoisture" type="number" min="0" max="100" value="45" required style="width:100%;padding:6px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;">
+        </label>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+            <label>N (kg/ha)
+                <input id="calcN" type="number" min="0" value="60" required style="width:100%;padding:6px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;">
+            </label>
+            <label>P (kg/ha)
+                <input id="calcP" type="number" min="0" value="35" required style="width:100%;padding:6px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;">
+            </label>
+            <label>K (kg/ha)
+                <input id="calcK" type="number" min="0" value="30" required style="width:100%;padding:6px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;">
+            </label>
+        </div>
+        <button type="submit">Calculate Schedule</button>
+    </form>
+    <div id="npkResult" style="display:none;margin-top:10px;padding:10px;border-radius:10px;background:#eef7ee;font-size:13px;line-height:1.5;"></div>
+</div>
+
+<div style="text-align:left;margin-top:18px;padding:12px;border-radius:12px;background:#f1f8e9;font-size:13px;">
+    <h3 style="margin:0 0 8px 0;color:#1b5e20;">🌦️ Weather &amp; Pest Risk Advisory</h3>
+    <div id="weatherAdvisoryContent" style="line-height:1.5;"></div>
+    <button id="refreshWeatherAdvisory" type="button" style="margin-top:10px;">Simulate Next Forecast</button>
 </div>
 
 </div>
@@ -373,6 +413,7 @@ window.receiveImage = function(imageData){
     
 
 </script>
+<script src="widgets.js"></script>
 
 </body>
 </html>

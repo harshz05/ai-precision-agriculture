@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Krishi AI | Disease Guide</title>
+    <title>AgriSense AI | Disease Guide</title>
     <link rel="stylesheet" href="pro.css?v=20260225v5">
 </head>
 <body data-page="guide">
     <div class="app-shell">
         <header class="topbar">
-            <a class="brand" href="index.html"><span>🌿</span><span>Krishi AI Pro</span></a>
+            <a class="brand" href="index.html"><span>🌿</span><span>AgriSense AI</span></a>
             <nav class="nav-links">
                 <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
                 <a class="nav-link" data-nav="scan" href="scan.html">Scan</a>
@@ -57,7 +57,54 @@
                 </ul>
             </article>
         </section>
+
+        <section class="grid grid-2" style="margin-top:20px;">
+            <article class="card">
+                <h3>💧 Smart NPK &amp; Irrigation Dosage Calculator</h3>
+                <p class="muted">Calculate tailored fertilizer and watering schedules from soil readings.</p>
+                <form id="npkCalculatorForm" class="form-stack" style="margin-top:12px;">
+                    <div class="field">
+                        <label for="calcCrop">Crop Type</label>
+                        <select id="calcCrop">
+                            <option value="rice">Rice</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="tomato">Tomato</option>
+                            <option value="maize">Maize</option>
+                            <option value="potato">Potato</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="calcMoisture">Soil Moisture (%)</label>
+                        <input id="calcMoisture" type="number" min="0" max="100" value="45" required>
+                    </div>
+                    <div class="grid grid-3" style="gap:10px;">
+                        <div class="field">
+                            <label for="calcN">Nitrogen (kg/ha)</label>
+                            <input id="calcN" type="number" min="0" value="60" required>
+                        </div>
+                        <div class="field">
+                            <label for="calcP">Phosphorus (kg/ha)</label>
+                            <input id="calcP" type="number" min="0" value="35" required>
+                        </div>
+                        <div class="field">
+                            <label for="calcK">Potassium (kg/ha)</label>
+                            <input id="calcK" type="number" min="0" value="30" required>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Calculate Schedule</button>
+                </form>
+                <div id="npkResult" class="card" style="display:none;margin-top:12px;background:rgba(46,125,50,0.08);"></div>
+            </article>
+
+            <article class="card">
+                <h3>🌦️ Weather &amp; Pest Risk Advisory</h3>
+                <p class="muted">Simulated micro-climate conditions, rainfall alerts, and preventive tips.</p>
+                <div id="weatherAdvisoryContent" style="margin-top:12px;line-height:1.6;"></div>
+                <button id="refreshWeatherAdvisory" class="btn btn-secondary" type="button" style="margin-top:14px;">Simulate Next Forecast</button>
+            </article>
+        </section>
     </div>
     <script src="pro.js?v=20260225a"></script>
+    <script src="widgets.js"></script>
 </body>
 </html>
