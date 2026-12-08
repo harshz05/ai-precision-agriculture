@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSense AI | Eco Rewards &amp; Sustainability Hub</title>
+    <link rel="stylesheet" href="pro.css?v=20260225v5">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .eco-hero {
+            background: linear-gradient(135deg, #114d2d 0%, #176a3f 55%, #238c54 100%);
+            color: #ffffff;
+            border-radius: 22px;
+            padding: 26px 28px;
+            box-shadow: var(--shadow-strong);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+        .eco-hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+        .eco-hero p { opacity: 0.92; max-width: 650px; line-height: 1.5; }
+        .eco-badge-pill {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .gauge-wrap {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .gauge-svg { width: 140px; height: 140px; flex-shrink: 0; }
+        .submetrics {
+            flex: 1;
+            min-width: 210px;
+            display: grid;
+            gap: 10px;
+        }
+        .submetric-row { display: grid; gap: 4px; font-size: 13px; }
+        .submetric-head { display: flex; justify-content: space-between; font-weight: 700; }
+        .bar-track {
+            height: 8px;
+            background: #e2efe5;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #176a3f, #39a96b);
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+        .delta-chip {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            background: #e3f5e9;
+            color: #176a3f;
+        }
+        .delta-chip.negative { background: #fdecea; color: #b71c1c; }
+        .profile-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .avatar-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #176a3f, #2ea364);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 20px;
+            box-shadow: 0 8px 18px rgba(23, 106, 63, 0.25);
+        }
+        .level-pills {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        .level-pill {
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #eef6f0;
+            color: #53685c;
+            border: 1px solid rgba(23, 106, 63, 0.14);
+        }
+        .level-pill.current {
+            background: #176a3f;
+            color: #ffffff;
+        }
+        .action-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .eco-btn {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: none;
+            background: #176a3f;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .eco-btn:hover { background: #114d2d; transform: translateY(-1px); }
+        .eco-btn.secondary {
+            background: #eaf6ee;
+            color: #176a3f;
+            border: 1px solid rgba(23, 106, 63, 0.25);
+        }
+        .eco-btn.secondary:hover { background: #d9efe0; }
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .badge-card {
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(23, 106, 63, 0.18);
+            background: #f5fbf7;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+        .badge-card.unlocked {
+            background: linear-gradient(160deg, #ffffff, #e5f5ea);
+            border-color: #176a3f;
+            box-shadow: 0 10px 22px rgba(23, 106, 63, 0.12);
+        }
+        .badge-card.locked {
+            opacity: 0.62;
+            filter: grayscale(0.45);
+        }
+        .badge-icon { font-size: 30px; margin-bottom: 6px; }
+        .badge-status {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .badge-card.unlocked .badge-status { background: #176a3f; color: #fff; }
+        .badge-card.locked .badge-status { background: #dce7df; color: #4a5e52; }
+        .challenge-card {
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(23, 106, 63, 0.16);
+            background: #fafdfb;
+            display: grid;
+            gap: 8px;
+        }
+        .challenge-card.done {
+            background: #eaf7ee;
+            border-color: #2e7d32;
+        }
+        .leaderboard-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .lb-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+        .lb-table th, .lb-table td {
+            padding: 9px 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(23, 106, 63, 0.12);
+        }
+        .lb-table tr.me {
+            background: #e3f5e9;
+            font-weight: 800;
+            color: #114d2d;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .cal-day {
+            padding: 8px 4px;
+            border-radius: 10px;
+            border: 1px solid rgba(23, 106, 63, 0.14);
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #ffffff;
+            transition: transform 0.15s ease;
+        }
+        .cal-day:hover { transform: translateY(-1px); }
+        .cal-day.recommended { background: #e8f5e9; border-color: #2e7d32; color: #176a3f; }
+        .cal-day.completed { background: #176a3f; color: #ffffff; border-color: #114d2d; }
+        .cal-day.monitoring { background: #fff8e1; border-color: #f9a825; color: #6d4c00; }
+        .cal-legend {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        .cal-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            margin-right: 4px;
+        }
+        .projection-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #eef6f0;
+            color: #176a3f;
+            border: 1px solid rgba(23, 106, 63, 0.2);
+        }
+        /* Celebration Modal + Toast + Confetti */
+        .celebration-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 34, 20, 0.55);
+            display: none;
+            place-items: center;
+            z-index: 10000;
+            padding: 18px;
+        }
+        .celebration-modal.open { display: grid; }
+        .celebration-box {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 28px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+            border: 2px solid #176a3f;
+            animation: popIn 0.3s ease-out;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.88); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .eco-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10001;
+            background: #176a3f;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13.5px;
+            box-shadow: 0 12px 30px rgba(17, 77, 45, 0.35);
+            display: none;
+        }
+        .confetti-piece {
+            position: fixed;
+            width: 9px;
+            height: 9px;
+            top: -12px;
+            z-index: 10002;
+            pointer-events: none;
+            animation: confettiFall 2.1s linear forwards;
+        }
+        @keyframes confettiFall {
+            to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body data-page="rewards">
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="index.html"><span>🌿</span><span>AgriSense AI</span></a>
+            <nav class="nav-links">
+                <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
+                <a class="nav-link" data-nav="scan" href="scan.html">Scan</a>
+                <a class="nav-link" data-nav="ai" href="ai.html">AI Analysis</a>
+                <a class="nav-link active" data-nav="rewards" href="rewards.html">Eco Rewards</a>
+                <a class="nav-link" data-nav="history" href="history.html">History</a>
+                <a class="nav-link" data-nav="guide" href="guide.html">Guide</a>
+                <a class="nav-link" data-nav="about" href="about.html">About</a>
+                <a class="nav-link" data-nav="contact" href="contact.html">Contact</a>
+                <a class="nav-link" data-nav="admin" href="admin.html">Admin</a>
+                <a class="nav-link" data-nav="login" href="login.html">Login</a>
+                <a class="nav-link" data-nav="signup" href="signup.html">Signup</a>
+            </nav>
+        </header>
+
+        <section class="eco-hero">
+            <div>
+                <h1>🏆 Eco Rewards &amp; Sustainability Hub</h1>
+                <p>Track your precision farming performance, unlock badges, complete weekly water-saving challenges, and plan irrigation on your Smart Farming Calendar. All water and cost savings shown are <strong>estimated projections</strong>.</p>
+            </div>
+            <div class="eco-badge-pill" id="heroLevelBadge">Level: Silver · 340 pts</div>
+        </section>
+
+        <!-- Row 1: Module 1 (Performance Score) + Module 2 (Farmer Profile & Improvement Chart) -->
+        <section class="grid grid-2">
+            <article class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+                    <h2 class="section-title" style="margin:0;">1. Farmer Performance Score</h2>
+                    <span class="delta-chip" id="perfDelta">+7 pts vs last week</span>
+                </div>
+                <div class="gauge-wrap">
+                    <svg class="gauge-svg" viewBox="0 0 120 120" aria-label="Performance Score Gauge">
+                        <circle cx="60" cy="60" r="48" fill="none" stroke="#e2efe5" stroke-width="12"></circle>
+                        <circle id="perfGaugeRing" cx="60" cy="60" r="48" fill="none" stroke="#176a3f" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="70" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 0.6s ease;"></circle>
+                        <text id="perfScoreValue" x="60" y="64" text-anchor="middle" font-size="26" font-weight="800" fill="#102015">78</text>
+                        <text x="60" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#53685c">/ 100</text>
+                    </svg>
+                    <div class="submetrics" id="perfSubmetrics"></div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h2 class="section-title" style="margin-bottom:12px;">2. Personalized Farmer Profile</h2>
+                <div class="profile-head">
+                    <div class="avatar-circle" id="profileAvatar">VS</div>
+                    <div>
+                        <h3 id="profileName" style="margin:0;">Vanshika Sharma</h3>
+                        <p class="muted" id="profileMeta" style="font-size:13px;">AgriSense Farm Block A · Tomato &amp; Wheat</p>
+                        <div style="margin-top:4px;font-size:13px;font-weight:700;color:#176a3f;">
+                            Level: <span id="profileLevel">Silver</span> · <span id="profileWaterSaved">460 L</span> <span class="projection-tag">Estimated Projection</span>
+                        </div>
+                    </div>
+                </div>
+                <canvas id="performanceChart" height="120"></canvas>
+                <h4 style="margin:12px 0 6px 0;font-size:13px;color:#176a3f;">Recent Farming Activity History</h4>
+                <ul class="list" id="activityHistoryList" style="font-size:13px;"></ul>
+            </article>
+        </section>
+
+        <!-- Row 2: Module 3 (Green Points & Levels) + Module 4 (Reward History Log) -->
+        <section class="grid grid-2" style="margin-top:18px;">
+            <article class="card">
+                <h2 class="section-title" style="margin-bottom:8px;">3. Green Points &amp; Levels</h2>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;">
+                    <div style="font-size:28px;font-weight:800;color:#176a3f;" id="greenPointsTotal">340 pts</div>
+                    <div class="muted" style="font-size:13px;" id="nextLevelLabel">160 pts to Gold</div>
+                </div>
+                <div class="bar-track" style="height:12px;margin-top:8px;">
+                    <div class="bar-fill" id="levelProgressBar" style="width:46%;"></div>
+                </div>
+                <div class="level-pills" id="levelPills">
+                    <span class="level-pill" data-lvl="Beginner">Beginner (0+)</span>
+                    <span class="level-pill" data-lvl="Silver">Silver (200+)</span>
+                    <span class="level-pill" data-lvl="Gold">Gold (500+)</span>
+                    <span class="level-pill" data-lvl="Platinum">Platinum (900+)</span>
+                </div>
+                <p class="muted" style="font-size:13px;">Log daily sustainable actions to earn Green Points and unlock badges:</p>
+                <div class="action-btn-row">
+                    <button class="eco-btn" id="btnLogIrrigation" type="button">+25 pts Log Precision Irrigation</button>
+                    <button class="eco-btn" id="btnFollowAI" type="button">+30 pts Follow AI Recommendation</button>
+                    <button class="eco-btn secondary" id="btnLogCropCare" type="button">+20 pts Log Crop Care</button>
+                </div>
+            </article>
+
+            <article class="card">
+                <h2 class="section-title" style="margin-bottom:8px;">4. Reward History Log</h2>
+                <p class="muted" style="font-size:13px;margin-bottom:10px;">Points earned from badges, challenges, AI advisories, and calendar tasks.</p>
+                <ul class="list" id="rewardHistoryList" style="font-size:13px;max-height:220px;overflow-y:auto;"></ul>
+            </article>
+        </section>
+
+        <!-- Row 3: Module 5 (Achievement Badges) -->
+        <section class="card" style="margin-top:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <h2 class="section-title" style="margin:0;">5. Achievement Badges (Locked &amp; Unlocked)</h2>
+                <span class="delta-chip" id="badgeCountChip">1 / 5 Unlocked</span>
+            </div>
+            <div class="badges-grid" id="badgesGrid"></div>
+        </section>
+
+        <!-- Row 4: Module 6 (Weekly Challenges) + Module 7 (Leaderboard) -->
+        <section class="grid grid-2" style="margin-top:18px;">
+            <article class="card">
+                <h2 class="section-title" style="margin-bottom:10px;">6. Interactive Weekly Challenges</h2>
+                <div style="display:grid;gap:12px;" id="challengesList"></div>
+            </article>
+
+            <article class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+                    <h2 class="section-title" style="margin:0;">7. Farmer Leaderboard (Top 10)</h2>
+                    <div class="leaderboard-tabs">
+                        <button class="eco-btn" id="lbTabWeekly" type="button">Weekly</button>
+                        <button class="eco-btn secondary" id="lbTabMonthly" type="button">Monthly</button>
+                    </div>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="lb-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Farmer</th>
+                                <th>Score</th>
+                                <th>Green Pts</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <!-- Row 5: Modules 8, 9, 10 (Water Saving Calculator + Before/After Bar Chart + Eco Impact Card) -->
+        <section class="grid grid-2" style="margin-top:18px;">
+            <article class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                    <h2 class="section-title" style="margin:0;">8. Water Saving Calculator</h2>
+                    <span class="projection-tag">Estimated Projections Only</span>
+                </div>
+                <div class="grid grid-3" style="gap:10px;">
+                    <div class="field">
+                        <label for="calcAcres">Farm Area (Acres)</label>
+                        <input id="calcAcres" type="number" min="1" max="200" value="4">
+                    </div>
+                    <div class="field">
+                        <label for="calcTradLiters">Traditional Use (L/day)</label>
+                        <input id="calcTradLiters" type="number" min="200" step="100" value="4200">
+                    </div>
+                    <div class="field">
+                        <label for="calcCostPer1000">Water Cost (₹/1000L)</label>
+                        <input id="calcCostPer1000" type="number" min="1" value="18">
+                    </div>
+                </div>
+                <div class="grid grid-3" style="gap:10px;margin-top:14px;">
+                    <div class="card" style="background:#f3faf5;padding:12px;">
+                        <div class="muted" style="font-size:11.5px;font-weight:700;">Est. Monthly Water Saved</div>
+                        <div style="font-size:20px;font-weight:800;color:#176a3f;" id="calcMonthlyWater">-- L</div>
+                    </div>
+                    <div class="card" style="background:#f3faf5;padding:12px;">
+                        <div class="muted" style="font-size:11.5px;font-weight:700;">Est. Total Water Saved</div>
+                        <div style="font-size:20px;font-weight:800;color:#176a3f;" id="calcTotalWater">-- L</div>
+                    </div>
+                    <div class="card" style="background:#f3faf5;padding:12px;">
+                        <div class="muted" style="font-size:11.5px;font-weight:700;">Est. Money Saved / Mo</div>
+                        <div style="font-size:20px;font-weight:800;color:#114d2d;" id="calcMoneySaved">₹--</div>
+                    </div>
+                </div>
+                <h3 style="margin:16px 0 8px 0;font-size:15px;color:#176a3f;">9. Before vs After AI Recommendation (Est. L/Month)</h3>
+                <canvas id="comparisonChart" height="145"></canvas>
+            </article>
+
+            <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                        <h2 class="section-title" style="margin:0;">10. Eco Impact Environmental Benefits</h2>
+                        <span class="projection-tag">Estimated Impact</span>
+                    </div>
+                    <p class="muted" style="font-size:13.5px;line-height:1.55;">Precision irrigation and early disease detection reduce excess water pumping, chemical overuse, and nutrient leaching across your farm.</p>
+                    <div class="grid grid-2" style="gap:12px;margin-top:14px;">
+                        <div class="card" style="background:#eef8f1;padding:14px;">
+                            <div style="font-size:22px;">💧</div>
+                            <strong id="ecoGroundwater">~37,800 L/mo</strong>
+                            <p class="muted" style="font-size:12.5px;margin-top:4px;">Estimated groundwater preserved through root-zone moisture scheduling.</p>
+                        </div>
+                        <div class="card" style="background:#eef8f1;padding:14px;">
+                            <div style="font-size:22px;">🌱</div>
+                            <strong id="ecoRunoff">-28% Runoff</strong>
+                            <p class="muted" style="font-size:12.5px;margin-top:4px;">Estimated reduction in fertilizer &amp; topsoil nutrient runoff.</p>
+                        </div>
+                        <div class="card" style="background:#eef8f1;padding:14px;">
+                            <div style="font-size:22px;">⚡</div>
+                            <strong id="ecoEnergy">~19 kWh/mo</strong>
+                            <p class="muted" style="font-size:12.5px;margin-top:4px;">Estimated pump electricity saved by skipping unnecessary cycles.</p>
+                        </div>
+                        <div class="card" style="background:#eef8f1;padding:14px;">
+                            <div style="font-size:22px;">🛡️</div>
+                            <strong>Early Blight Shield</strong>
+                            <p class="muted" style="font-size:12.5px;margin-top:4px;">Targeted sprays replace broad preventative chemical applications.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Row 6: Module 11 (Smart Farming Calendar) -->
+        <section class="card" style="margin-top:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <div>
+                    <h2 class="section-title" style="margin:0;">11. Smart Farming Calendar</h2>
+                    <p class="muted" style="font-size:13px;">Click any day to mark an irrigation or crop monitoring activity complete and earn <strong>+20 Green Points</strong>.</p>
+                </div>
+                <strong id="calendarMonthLabel" style="color:#176a3f;"></strong>
+            </div>
+            <div class="cal-legend">
+                <span><i class="cal-dot" style="background:#176a3f;"></i>Completed (+20 pts)</span>
+                <span><i class="cal-dot" style="background:#a5d6a7;"></i>Recommended Irrigation</span>
+                <span><i class="cal-dot" style="background:#ffe082;"></i>Weekly Crop Monitoring</span>
+            </div>
+            <div class="calendar-grid" id="smartCalendarGrid"></div>
+            <div class="grid grid-2" style="margin-top:14px;gap:12px;">
+                <div class="card" style="background:#f5fbf7;padding:12px;">
+                    <h4 style="margin:0 0 6px 0;color:#176a3f;">Upcoming Irrigation Reminders</h4>
+                    <ul class="list" id="upcomingRemindersList" style="font-size:13px;"></ul>
+                </div>
+                <div class="card" style="background:#fffdf4;padding:12px;">
+                    <h4 style="margin:0 0 6px 0;color:#8a6200;">Weekly Crop Monitoring Tasks</h4>
+                    <ul class="list" id="weeklyTasksList" style="font-size:13px;"></ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Celebration Modal -->
+    <div class="celebration-modal" id="celebrationModal" role="dialog" aria-modal="true">
+        <div class="celebration-box">
+            <div style="font-size:48px;" id="celebrationIcon">🎉</div>
+            <h2 id="celebrationTitle" style="margin:10px 0 6px 0;color:#176a3f;">Achievement Unlocked!</h2>
+            <p id="celebrationBody" class="muted" style="margin-bottom:16px;"></p>
+            <button class="eco-btn" id="closeCelebrationBtn" type="button">Awesome, Keep Growing!</button>
+        </div>
+    </div>
+
+    <div class="eco-toast" id="ecoToast"></div>
+
+    <script src="agrisense-store.js"></script>
+    <script src="pro.js?v=20260225a"></script>
+    <script src="rewards.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
