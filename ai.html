@@ -13,19 +13,21 @@
     <style>
         body{
             margin:0;
-            font-family:system-ui;
-            background:linear-gradient(135deg,#e8f5e9,#f1f8e9);
+            font-family:'Manrope', system-ui, sans-serif;
+            background:linear-gradient(135deg,#f4faf2,#e4f4e1);
+            color:#1c2b1f;
             display:flex;
             justify-content:center;
             align-items:center;
             min-height:100vh;
         }
         .card{
-            background:white;
-            width:460px;
+            background:#ffffff;
+            width:min(520px, 94vw);
             padding:26px;
-            border-radius:18px;
-            box-shadow:0 12px 30px rgba(0,0,0,0.15);
+            border-radius:20px;
+            border:1px solid #d6e8d3;
+            box-shadow:0 16px 36px rgba(46,125,50,0.14);
             text-align:center;
         }
         #preview{
@@ -37,31 +39,37 @@
             padding:10px 15px;
             border:none;
             border-radius:10px;
-            background:#2e7d32;
+            background:linear-gradient(135deg,#2e7d32,#43a047 60%,#00acc1);
             color:white;
+            font-weight:700;
             margin-top:10px;
             cursor:pointer;
+            transition:transform 0.2s ease;
         }
-        button:hover{background:#1b5e20;}
+        button:hover{transform:translateY(-2px);}
         select{padding:6px;margin-top:8px;}
         .ai-topbar{
-            width:min(1120px,96vw);
+            width:min(1160px,96vw);
             margin:16px auto 18px auto;
             padding:12px 18px;
-            background:rgba(255,255,255,0.92);
-            border:1px solid rgba(23,106,63,0.18);
-            border-radius:16px;
+            background:linear-gradient(120deg,#1b5e20,#43a047,#f9a825);
+            background-size:200% 200%;
+            animation:aiHeaderFlow 12s ease infinite;
+            border:1px solid rgba(255,255,255,0.25);
+            border-radius:18px;
             display:flex;
             align-items:center;
             justify-content:space-between;
             flex-wrap:wrap;
             gap:12px;
-            box-shadow:0 12px 28px rgba(12,48,28,0.08);
+            box-shadow:0 14px 32px rgba(27,94,32,0.2);
         }
-        .ai-topbar .brand{font-weight:800;color:#176a3f;text-decoration:none;display:flex;gap:8px;align-items:center;}
-        .ai-topbar nav{display:flex;gap:8px;flex-wrap:wrap;}
-        .ai-topbar nav a{text-decoration:none;color:#53685c;font-weight:600;font-size:13px;padding:6px 11px;border-radius:999px;}
-        .ai-topbar nav a:hover,.ai-topbar nav a.active{background:rgba(23,106,63,0.1);color:#176a3f;}
+        @keyframes aiHeaderFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        .ai-topbar .brand{font-weight:800;color:#ffffff;text-decoration:none;display:flex;gap:8px;align-items:center;}
+        .ai-topbar nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+        .ai-topbar nav a{text-decoration:none;color:#ffffff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);}
+        .ai-topbar nav a:hover,.ai-topbar nav a.active{background:linear-gradient(90deg,#43a047,#00acc1);border-color:transparent;color:#ffffff;}
+        .lang-toggle-btn{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.45);background:rgba(255,255,255,0.18);color:#fff;font-weight:800;font-size:12px;cursor:pointer;margin-top:0;}
     </style>
 </head>
 
@@ -82,7 +90,22 @@
         <a href="signup.html">Signup</a>
     </nav>
 </header>
-<script>if(window.self!==window.top){document.getElementById("aiTopbar").style.display="none";}</script>
+<script>
+if(window.self!==window.top){
+    document.getElementById("aiTopbar").style.display="none";
+} else {
+    try {
+        const u = JSON.parse(localStorage.getItem("krishiUser") || "null");
+        const nav = document.querySelector("#aiTopbar nav");
+        if (u && u.name && nav) {
+            const pill = document.createElement("span");
+            pill.style.cssText = "display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#e6f4ea;border:1px solid rgba(23,106,63,0.28);color:#114d2d;font-size:12px;font-weight:800;";
+            pill.textContent = "👨‍🌾 " + u.name;
+            nav.appendChild(pill);
+        }
+    } catch(_e){}
+}
+</script>
 
 <div class="card">
 
@@ -361,6 +384,9 @@ window.parent.postMessage({
 
 saveHistory(topClass,confidence);
 speak("Disease detected "+topClass);
+if (window.self === window.top && window.AgriSenseStore && typeof window.AgriSenseStore.launchEmojiConfetti === "function") {
+    window.AgriSenseStore.launchEmojiConfetti(22);
+}
 }
 
 function estimateLeafScore(img){

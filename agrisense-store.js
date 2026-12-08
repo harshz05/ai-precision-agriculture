@@ -446,10 +446,187 @@
         return c.toDataURL("image/png");
     }
 
+    function setFarmerProfile({ name, email, crop }) {
+        const state = loadState();
+        const cleanName = String(name || "").trim();
+        if (cleanName) {
+            state.farmer.name = cleanName;
+            const parts = cleanName.split(/\s+/).filter(Boolean);
+            state.farmer.initials = parts.length >= 2
+                ? (parts[0][0] + parts[1][0]).toUpperCase()
+                : cleanName.slice(0, 2).toUpperCase();
+        }
+        if (email) {
+            state.farmer.email = String(email).trim();
+        }
+        if (crop) {
+            state.farmer.crop = String(crop).trim();
+        }
+        saveState(state);
+        return state;
+    }
+
+    function launchEmojiConfetti(count) {
+        const emojis = ["🌱", "🍃", "💧", "🌾", "✨"];
+        const total = count || 22;
+        for (let i = 0; i < total; i++) {
+            const el = document.createElement("span");
+            el.className = "emoji-confetti-piece";
+            el.textContent = emojis[i % emojis.length];
+            el.style.left = (Math.random() * 96 + 2) + "vw";
+            el.style.animationDelay = (Math.random() * 0.45) + "s";
+            el.style.fontSize = (20 + Math.floor(Math.random() * 12)) + "px";
+            if (!document.getElementById("khetiEmojiConfettiStyle")) {
+                const st = document.createElement("style");
+                st.id = "khetiEmojiConfettiStyle";
+                st.textContent = ".emoji-confetti-piece{position:fixed;top:-32px;z-index:10005;pointer-events:none;user-select:none;animation:emojiConfettiDrop 2.4s cubic-bezier(0.22,0.61,0.36,1) forwards;}@keyframes emojiConfettiDrop{0%{transform:translateY(0) rotate(0deg) scale(.9);opacity:1;}85%{opacity:1;}100%{transform:translateY(104vh) rotate(360deg) scale(1.15);opacity:0;}}";
+                document.head.appendChild(st);
+            }
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 2900);
+        }
+    }
+
+    const LANG_KEY = "agrisense_lang";
+
+    const HI_DICT = {
+        "Dashboard": "डैशबोर्ड",
+        "Scan": "स्कैन",
+        "AI Analysis": "एआई विश्लेषण",
+        "Eco Rewards": "इको रिवॉर्ड्स",
+        "History": "इतिहास",
+        "Guide": "गाइड",
+        "About": "परिचय",
+        "Contact": "संपर्क",
+        "Admin": "एडमिन",
+        "Login": "लॉगिन",
+        "Signup": "साइनअप",
+        "START AI ANALYSIS": "एआई विश्लेषण शुरू करें",
+        "High-accuracy disease detection for field teams": "खेतों के लिए सटीक फसल रोग पहचान",
+        "Use live scan or upload mode to generate actionable diagnosis in seconds.": "सेकंडों में सटीक निदान के लिए लाइव स्कैन या फोटो अपलोड का उपयोग करें।",
+        "Disease Knowledge Guide": "फसल रोग ज्ञान गाइड",
+        "Quick reference for symptoms, causes, and preventive action.": "लक्षणों, कारणों और रोकथाम के उपायों की त्वरित जानकारी।",
+        "🏆 Eco Rewards & Sustainability Hub": "🏆 इको रिवॉर्ड्स और सस्टेनेबिलिटी हब",
+        "About AgriSense AI": "एग्रीसेंस एआई के बारे में",
+        "Scan History": "स्कैन इतिहास",
+        "Contact Support": "सहायता संपर्क",
+        "Farmer Signup": "किसान साइनअप",
+        "Create Account": "खाता बनाएं",
+        "Welcome Back to Smart Crop Operations": "स्मार्ट फसल संचालन में आपका स्वागत है",
+        "Create Your Digital Crop Health Workspace": "अपना डिजिटल फसल स्वास्थ्य कार्यक्षेत्र बनाएं",
+        "Start Live Scan": "लाइव स्कैन शुरू करें",
+        "📁 Upload Leaf Photo": "📁 पत्ती की फोटो अपलोड करें",
+        "🧪 Try Sample Diseased Leaf": "🧪 नमूना रोगग्रस्त पत्ती आज़माएं",
+        "Calculate Schedule": "शेड्यूल की गणना करें",
+        "Simulate Next Forecast": "अगला पूर्वानुमान देखें",
+        "Open Eco Rewards →": "इको रिवॉर्ड्स खोलें →",
+        "Check Field Health →": "खेत स्वास्थ्य जांचें →",
+        "AI in Precision Agriculture": "प्रिसिशन कृषि में एआई"
+    };
+
+    function applyLanguage(lang) {
+        const isHi = lang === "hi";
+        localStorage.setItem(LANG_KEY, lang);
+
+        const selectors = [
+            ".nav-link",
+            ".ai-topbar nav a",
+            ".hero h1", ".hero p",
+            ".eco-hero h1", ".eco-hero p",
+            ".scan-hero-inner h2", ".scan-hero-inner p",
+            ".page-header h1", ".page-header p",
+            ".auth-showcase h1",
+            ".app-title", ".app-subtitle",
+            ".btn-primary", ".search-cta", "#scanBtn span:last-child",
+            "#uploadBtn", "#sampleLeafBtn", "#refreshWeatherAdvisory", "#traceCycleBtn"
+        ];
+
+        document.querySelectorAll(selectors.join(",")).forEach((el) => {
+            if (!el.dataset.enText) {
+                el.dataset.enText = el.textContent.trim();
+            }
+            const en = el.dataset.enText;
+            if (isHi && HI_DICT[en]) {
+                el.textContent = HI_DICT[en];
+            } else {
+                el.textContent = en;
+            }
+        });
+
+        const toggleBtn = document.getElementById("khetiLangToggle");
+        if (toggleBtn) {
+            toggleBtn.textContent = isHi ? "🇬🇧 English" : "🇮🇳 हिंदी";
+        }
+    }
+
+    function injectFloatingProduceIcons() {
+        const heroes = document.querySelectorAll(".portal-hero, .scan-hero-inner, .eco-hero, .header, .auth-showcase");
+        const icons = ["🍅", "🌱", "🥬", "💧", "🌾"];
+        const positions = [
+            { top: "14%", left: "6%", delay: "0s" },
+            { top: "20%", right: "8%", delay: "1.1s" },
+            { bottom: "16%", left: "14%", delay: "2.2s" },
+            { bottom: "18%", right: "14%", delay: "0.7s" },
+            { top: "48%", right: "4%", delay: "1.6s" }
+        ];
+        heroes.forEach((hero) => {
+            if (hero.querySelector(".floating-produce-layer")) return;
+            hero.classList.add("kheti-hero-float-host");
+            const layer = document.createElement("div");
+            layer.className = "floating-produce-layer";
+            icons.forEach((ico, idx) => {
+                const span = document.createElement("span");
+                span.className = "floating-produce-item";
+                span.textContent = ico;
+                const pos = positions[idx % positions.length];
+                Object.assign(span.style, {
+                    top: pos.top || "",
+                    bottom: pos.bottom || "",
+                    left: pos.left || "",
+                    right: pos.right || "",
+                    animationDelay: pos.delay
+                });
+                layer.appendChild(span);
+            });
+            hero.prepend(layer);
+        });
+    }
+
+    function initKhetiEnhancements() {
+        if (window.self !== window.top) return;
+
+        const navContainer = document.querySelector(".topbar .nav-links") || document.querySelector("#aiTopbar nav");
+        if (navContainer && !document.getElementById("khetiLangToggle")) {
+            const btn = document.createElement("button");
+            btn.id = "khetiLangToggle";
+            btn.type = "button";
+            btn.className = "lang-toggle-btn";
+            btn.textContent = "🇮🇳 हिंदी";
+            btn.addEventListener("click", () => {
+                const cur = localStorage.getItem(LANG_KEY) || "en";
+                applyLanguage(cur === "en" ? "hi" : "en");
+            });
+            navContainer.appendChild(btn);
+        }
+
+        injectFloatingProduceIcons();
+        const savedLang = localStorage.getItem(LANG_KEY) || "en";
+        if (savedLang === "hi") {
+            applyLanguage("hi");
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initKhetiEnhancements);
+    } else {
+        initKhetiEnhancements();
+    }
+
     global.AgriSenseStore = {
         BADGE_DEFS,
         getState: loadState,
         saveState,
+        setFarmerProfile,
         computePerformanceScore,
         getLevelInfo,
         logAction,
@@ -457,6 +634,7 @@
         toggleCalendarDay,
         updateFieldHealthScore,
         updateCalcConfig,
-        createSampleDiseasedLeafDataUrl
+        createSampleDiseasedLeafDataUrl,
+        launchEmojiConfetti
     };
 })(window);

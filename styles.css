@@ -5,29 +5,47 @@
 }
 
 :root {
-    /* Colors */
-    --primary-green: #2d7a3e;
-    --light-green: #4a9d5f;
-    --accent-green: #7cc576;
+    /* KhetiAI Vibrant Leafy Palette */
+    --bg: #f4faf2;
+    --card: #ffffff;
+    --tx: #1c2b1f;
+    --g: #2e7d32;
+    --g2: #66bb6a;
+    --bd: #d6e8d3;
+
+    /* Existing Variable Aliases */
+    --primary-green: var(--g);
+    --light-green: #43a047;
+    --accent-green: var(--g2);
     --danger-red: #e74c3c;
     --success-green: #27ae60;
-    --warning-yellow: #f39c12;
-    --light-bg: #f5f9f5;
-    --white: #ffffff;
-    --text-dark: #1a1a1a;
-    --text-light: #555555;
-    --border-color: #d4e8d4;
+    --warning-yellow: #f9a825;
+    --light-bg: var(--bg);
+    --white: var(--card);
+    --text-dark: var(--tx);
+    --text-light: #4b6150;
+    --border-color: var(--bd);
 
     /* Fonts */
     --font-family: 'Manrope', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+[data-theme="dark"] {
+    --bg: #0f1b12;
+    --card: #18291c;
+    --tx: #e7f4e8;
+    --g: #66bb6a;
+    --g2: #81c784;
+    --bd: #2a4630;
+    --text-light: #b6ccb9;
 }
 
 body {
     font-family: var(--font-family);
     background:
         radial-gradient(circle at 12% 10%, #ffffff 0%, rgba(255, 255, 255, 0) 35%),
-        linear-gradient(160deg, #eef5ef, var(--light-bg));
-    color: var(--text-dark);
+        linear-gradient(160deg, #ebf7e8, var(--bg));
+    color: var(--tx);
     line-height: 1.6;
     overflow-x: hidden;
     min-height: 100vh;
@@ -46,11 +64,21 @@ body {
 
 /* Header */
 .header {
-    background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
-    color: var(--white);
+    background: linear-gradient(120deg, #1b5e20, #43a047, #f9a825);
+    background-size: 200% 200%;
+    animation: khetiHeaderFlow 10s ease infinite;
+    color: #ffffff;
     padding: 36px 20px;
     text-align: center;
-    box-shadow: 0 16px 38px rgba(45, 122, 62, 0.2);
+    box-shadow: 0 16px 38px rgba(46, 125, 50, 0.24);
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes khetiHeaderFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .leaf-icon {

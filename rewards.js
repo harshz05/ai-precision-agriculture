@@ -43,16 +43,8 @@
     }
 
     function launchConfetti() {
-        const colors = ["#176a3f", "#4caf50", "#f2b718", "#81c784", "#ffffff"];
-        for (let i = 0; i < 28; i++) {
-            const piece = document.createElement("div");
-            piece.className = "confetti-piece";
-            piece.style.left = Math.random() * 100 + "vw";
-            piece.style.background = colors[i % colors.length];
-            piece.style.animationDelay = (Math.random() * 0.4) + "s";
-            piece.style.borderRadius = i % 2 === 0 ? "50%" : "2px";
-            document.body.appendChild(piece);
-            setTimeout(() => piece.remove(), 2600);
+        if (window.AgriSenseStore && typeof window.AgriSenseStore.launchEmojiConfetti === "function") {
+            window.AgriSenseStore.launchEmojiConfetti(26);
         }
     }
 
@@ -80,6 +72,7 @@
             showCelebration("🌟", `Level Up: ${res.leveledUp}!`, `You reached the ${res.leveledUp} tier in AgriSense AI!`);
             showToast(`🌟 Reached ${res.leveledUp} Level!`);
         } else if (fallbackToast) {
+            launchConfetti();
             showToast(fallbackToast);
         }
     }

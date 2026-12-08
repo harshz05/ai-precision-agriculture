@@ -114,14 +114,15 @@
             padding: 9px 14px;
             border-radius: 10px;
             border: none;
-            background: #176a3f;
+            background: linear-gradient(135deg, #2e7d32, #43a047 60%, #00acc1);
             color: #ffffff;
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
-            transition: transform 0.15s ease, background 0.15s ease;
+            box-shadow: 0 8px 18px rgba(46, 125, 50, 0.22);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .eco-btn:hover { background: #114d2d; transform: translateY(-1px); }
+        .eco-btn:hover { box-shadow: 0 12px 24px rgba(0, 172, 193, 0.28); transform: translateY(-2px); }
         .eco-btn.secondary {
             background: #eaf6ee;
             color: #176a3f;

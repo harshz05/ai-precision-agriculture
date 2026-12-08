@@ -110,8 +110,78 @@
         }
     }
 
+    function initGuideVisualWidgets() {
+        // A: Chemical vs. AI Precision Farming Comparison Slider
+        const box = document.getElementById("compareSliderBox");
+        const range = document.getElementById("compareRangeInput");
+        const label = document.getElementById("compareSplitLabel");
+        if (box && range) {
+            const updateSplit = () => {
+                const v = range.value;
+                box.style.setProperty("--split", v + "%");
+                if (label) label.textContent = v + "% Chemical / " + (100 - v) + "% AI";
+            };
+            range.addEventListener("input", updateSplit);
+            updateSplit();
+        }
+
+        // B: 3D Flip Pest & Disease Remedy Cards
+        document.querySelectorAll(".flip-card").forEach((card) => {
+            const toggle = () => card.classList.toggle("flipped");
+            card.addEventListener("click", toggle);
+            card.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggle();
+                }
+            });
+        });
+
+        // C: 4-Stage Smart Crop Monitoring Timeline
+        const stages = Array.from(document.querySelectorAll("#cropTimelineGrid .timeline-stage"));
+        const detail = document.getElementById("timelineStageDetail");
+        const traceBtn = document.getElementById("traceCycleBtn");
+        const STAGE_NOTES = [
+            "<strong>Stage 1 Active — 🌱 Seed &amp; Soil Prep:</strong> Calibrate baseline Nitrogen, Phosphorus, Potassium, and soil moisture before sowing.",
+            "<strong>Stage 2 Active — 💧 Precision Irrigation:</strong> Deliver targeted morning drip cycles only when root-zone moisture drops below threshold.",
+            "<strong>Stage 3 Active — 🔬 AI Health Scan:</strong> Run weekly TensorFlow.js leaf scans to detect Bacterial Spot or Leaf Blight before spread.",
+            "<strong>Stage 4 Active — 🧺 Sustainable Harvest:</strong> Harvest healthier crops while cutting projected water and chemical waste—earn Eco Rewards!"
+        ];
+
+        function activateStage(idx) {
+            stages.forEach((s, i) => s.classList.toggle("active", i === idx));
+            if (detail && STAGE_NOTES[idx]) detail.innerHTML = STAGE_NOTES[idx];
+        }
+
+        stages.forEach((s, i) => {
+            s.addEventListener("click", () => activateStage(i));
+        });
+
+        if (traceBtn && stages.length) {
+            let timer = null;
+            traceBtn.addEventListener("click", () => {
+                if (timer) clearInterval(timer);
+                let idx = 0;
+                activateStage(0);
+                timer = setInterval(() => {
+                    idx += 1;
+                    if (idx >= stages.length) {
+                        clearInterval(timer);
+                        timer = null;
+                        if (window.AgriSenseStore && typeof window.AgriSenseStore.launchEmojiConfetti === "function") {
+                            window.AgriSenseStore.launchEmojiConfetti(16);
+                        }
+                        return;
+                    }
+                    activateStage(idx);
+                }, 900);
+            });
+        }
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         initNpkCalculator();
         initWeatherAdvisory();
+        initGuideVisualWidgets();
     });
 })();
